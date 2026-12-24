@@ -62,7 +62,8 @@ stored in the dashboard. See [dashboard configuration](./proxy/README.md#实时�
 
 ## Design highlights
 
-- **Zero third-party dependencies** — Go standard library only.
+- **Conversation identity** — client session headers take priority; optional Redis sharing with bounded local LRU fallback and automatic recovery.
+- **Go implementation** — standard-library HTTP handling, go-redis for Redis, miniredis for tests.
 - **Fill-first key pool** with per-key circuit breakers, maximizing
   prefix-cache locality (verified: >98% cache hit on repeated prefixes).
 - **Replayable device fingerprint** — deterministic HMAC derivation from a

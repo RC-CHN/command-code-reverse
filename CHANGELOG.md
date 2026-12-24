@@ -6,6 +6,8 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [v0.3.8] - 2026-12-24
+
 ### Added
 
 - Prefer valid client conversation headers and infer missing IDs from completed
@@ -476,6 +478,6 @@ Initial release.
 
 ### Notes
 
-- HTTP handling uses the Go standard library; Redis support uses go-redis, with miniredis for tests.
+- Zero third-party Go dependencies (standard library only).
 - Anthropic protocol is intentionally not supported.
 - Billing enforcement lives upstream; the proxy never bypasses quotas.

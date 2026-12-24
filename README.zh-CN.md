@@ -52,7 +52,8 @@ Jev 原生决策接口为 `POST /v1/systemone`，与聊天使用独立的 key �
 
 ## 设计要点
 
-- **零第三方依赖**——只用 Go 标准库。
+- **会话识别**——客户端会话头优先；可选 Redis 共享，有界本地 LRU 降级与自动恢复。
+- **Go 实现**——HTTP 处理使用标准库，Redis 使用 go-redis，测试使用 miniredis。
 - **fill-first 多 key 池** + 每 key 熔断器，最大化前缀缓存亲和
   （实测相同前缀缓存命中率 >98%）。
 - **可重放设备指纹**——seed 的 HMAC 确定性派生，k8s pod 重调度后指纹
