@@ -40,6 +40,16 @@ type Config struct {
 	FingerprintSeed        string
 	FingerprintStateFile   string
 
+	// Conversation identity cache; independent of fingerprint reporting.
+	SessionSeed            string
+	SessionCacheBackend    string
+	SessionCacheTTL        time.Duration
+	SessionCacheMaxEntries int
+	SessionRedisURL        string
+	SessionRedisPrefix     string
+	SessionRedisTimeout    time.Duration
+	SessionRedisRetry      time.Duration
+
 	// Server
 	Host                 string
 	Port                 int
@@ -105,6 +115,27 @@ func Load() (*Config, error) {
 	if fingerprintIdle > int64((1<<63-1)/time.Second/2) {
 		return nil, fmt.Errorf("config: FINGERPRINT_SESSION_IDLE_SECONDS is too large")
 	}
+	sessionTTL, err := positiveInt64("SESSION_CACHE_TTL_SECONDS", 86400)
+	if err != nil || sessionTTL > 30*86400 {
+		return nil, fmt.Errorf("config: SESSION_CACHE_TTL_SECONDS must be between 1 and 2592000")
+	}
+	sessionCapacity, err := positiveInt64("SESSION_CACHE_MAX_ENTRIES", 32768)
+	if err != nil || sessionCapacity > 1000000 {
+		return nil, fmt.Errorf("config: SESSION_CACHE_MAX_ENTRIES must be between 1 and 1000000")
+	}
+	redisTimeout, err := positiveInt64("SESSION_REDIS_TIMEOUT_MS", 200)
+	if err != nil || redisTimeout > 5000 {
+		return nil, fmt.Errorf("config: SESSION_REDIS_TIMEOUT_MS must be between 1 and 5000")
+	}
+	redisRetry, err := positiveInt64("SESSION_REDIS_RETRY_SECONDS", 5)
+	if err != nil || redisRetry > 3600 {
+		return nil, fmt.Errorf("config: SESSION_REDIS_RETRY_SECONDS must be between 1 and 3600")
+	}
+	redisURL := os.Getenv("SESSION_REDIS_URL")
+	backend := "memory"
+	if redisURL != "" {
+		backend = "redis"
+	}
 
 	c := &Config{
 		APIBase:                getEnv("COMMAND_CODE_API_BASE", "https://api.commandcode.ai"),
@@ -117,6 +148,14 @@ func Load() (*Config, error) {
 		FingerprintSessionIdle: time.Duration(fingerprintIdle) * time.Second,
 		FingerprintSeed:        os.Getenv("FINGERPRINT_SEED"),
 		FingerprintStateFile:   getEnv("FINGERPRINT_STATE_FILE", "./data/fingerprint.json"),
+		SessionSeed:            getEnv("SESSION_SEED", os.Getenv("FINGERPRINT_SEED")),
+		SessionCacheBackend:    getEnv("SESSION_CACHE_BACKEND", backend),
+		SessionCacheTTL:        time.Duration(sessionTTL) * time.Second,
+		SessionCacheMaxEntries: int(sessionCapacity),
+		SessionRedisURL:        redisURL,
+		SessionRedisPrefix:     getEnv("SESSION_REDIS_PREFIX", "commandcode:session:v2"),
+		SessionRedisTimeout:    time.Duration(redisTimeout) * time.Millisecond,
+		SessionRedisRetry:      time.Duration(redisRetry) * time.Second,
 		Host:                   getEnv("HOST", "0.0.0.0"),
 		ShutdownDrain:          time.Duration(getEnvInt("SHUTDOWN_DRAIN_SECONDS", 30)) * time.Second,
 		MaxBodyBytes:           int64(getEnvInt("MAX_BODY_BYTES", 64*1024*1024)),
@@ -170,6 +209,27 @@ func (c *Config) Validate() error {
 	}
 	if c.DashboardEnabled && strings.TrimSpace(c.DashboardAPIKey) == "" {
 		return fmt.Errorf("config: DASHBOARD_API_KEY is required when DASHBOARD_ENABLED=true")
+	}
+	switch c.SessionCacheBackend {
+	case "", "memory", "off":
+	case "redis":
+		if c.SessionRedisURL == "" {
+			return fmt.Errorf("config: SESSION_REDIS_URL is required for redis")
+		}
+		if strings.TrimSpace(c.SessionSeed) == "" {
+			return fmt.Errorf("config: shared Redis sessions require SESSION_SEED or FINGERPRINT_SEED shared by all Pods")
+		}
+	default:
+		return fmt.Errorf("config: SESSION_CACHE_BACKEND must be memory, redis or off")
+	}
+	if len(c.SessionRedisPrefix) > 128 {
+		return fmt.Errorf("config: SESSION_REDIS_PREFIX is too long")
+	}
+	for _, ch := range c.SessionRedisPrefix {
+		if ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == ':' || ch == '_' || ch == '-' {
+			continue
+		}
+		return fmt.Errorf("config: SESSION_REDIS_PREFIX must contain only letters, digits, colons, underscores or hyphens")
 	}
 	return nil
 }

@@ -17,6 +17,7 @@ import (
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/convert"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/ids"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/keypool"
+	"github.com/RC-CHN/command-code-reverse/proxy/internal/session"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/stats"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/stream"
 )
@@ -56,12 +57,16 @@ func (s *Server) handleChatCompletions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Conversation-root-derived identity: stable within a conversation
-	// (prefix-chain growth keeps the root constant), fresh across them.
-	// One trace ID per request; retry attempts share it (fresh span each),
-	// mirroring the CLI's per-iteration trace.
+	// Prefer an existing client session, otherwise match completed history.
+	// Auth identity scopes the digest without sending credentials to the cache.
+	identity := "managed:" + s.cfg.ProxyAPIKey
+	if s.cfg.AuthMode == "passthrough" {
+		identity = "passthrough:" + downstreamKey(r.Context())
+	}
+	turn := s.deps.Conversations.Resolve(r.Context(), identity, r.Header, req.Messages)
+	r = r.WithContext(context.WithValue(r.Context(), chatSessionKey{}, turn))
 	meta := commandcode.CallMeta{
-		Root:    convert.ConversationRoot(req.Messages),
+		Root:    turn.Root,
 		TraceID: diagnostic.requestID,
 	}
 	wire, err := convert.ToWire(&req, s.deps.Sessions.ThreadID(meta.Root), s.cfg.MaxTokensClamp, 64000)
@@ -105,6 +110,13 @@ func (s *Server) handleChatCompletions(w http.ResponseWriter, r *http.Request) {
 	} else {
 		s.serveNonStream(w, r, reader, &req, start)
 	}
+}
+
+type chatSessionKey struct{}
+
+func completeChatSession(r *http.Request, response *session.ResponseDigest) {
+	turn, _ := r.Context().Value(chatSessionKey{}).(*session.Turn)
+	turn.Complete(r.Context(), response)
 }
 
 // streamState tracks an in-flight upstream stream for both handlers.
@@ -254,6 +266,7 @@ func toolCallArgs(input json.RawMessage) string {
 func (s *Server) serveStream(w http.ResponseWriter, r *http.Request, body io.Reader, req *convert.ChatRequest, start time.Time) {
 	reader := stream.NewReader(body)
 	st := &streamState{}
+	responseDigest := session.NewResponseDigest()
 	diagnostic, _ := r.Context().Value(chatDiagnosticsKey{}).(*chatDiagnostics)
 	if diagnostic != nil {
 		diagnostic.state = st
@@ -329,6 +342,7 @@ func (s *Server) serveStream(w http.ResponseWriter, r *http.Request, body io.Rea
 				continue
 			}
 			st.hasText = st.hasText || strings.TrimSpace(ev.Text) != ""
+			responseDigest.Text(ev.Text)
 			delta := map[string]any{"content": ev.Text}
 			if st.chunkCount == 0 {
 				delta["role"] = "assistant"
@@ -349,6 +363,7 @@ func (s *Server) serveStream(w http.ResponseWriter, r *http.Request, body io.Rea
 
 		case "tool-call":
 			st.hasTool = true
+			responseDigest.Tool(ev.ToolCallID, ev.ToolName, toolCallArgs(ev.Input))
 			tc := map[string]any{
 				"index": st.toolCallIdx,
 				"id":    ev.ToolCallID,
@@ -385,6 +400,7 @@ func (s *Server) serveStream(w http.ResponseWriter, r *http.Request, body io.Rea
 	}
 	// Read the complete tail before declaring success: an abort/error may follow
 	// finish, and provider metadata can still update final accounting.
+	completeChatSession(r, responseDigest)
 	writeChunk(stream.NewChunk(completionID, created, req.Model,
 		map[string]any{}, &st.finishReason, stream.UsageFromUpstream(st.usage)))
 	_, _ = io.WriteString(w, stream.DoneSSE)
@@ -405,6 +421,7 @@ func (s *Server) serveStream(w http.ResponseWriter, r *http.Request, body io.Rea
 func (s *Server) serveNonStream(w http.ResponseWriter, r *http.Request, body io.Reader, req *convert.ChatRequest, start time.Time) {
 	reader := stream.NewReader(body)
 	st := &streamState{}
+	responseDigest := session.NewResponseDigest()
 	diagnostic, _ := r.Context().Value(chatDiagnosticsKey{}).(*chatDiagnostics)
 	if diagnostic != nil {
 		diagnostic.state = st
@@ -443,10 +460,12 @@ func (s *Server) serveNonStream(w http.ResponseWriter, r *http.Request, body io.
 		case "text-delta":
 			st.hasText = st.hasText || strings.TrimSpace(ev.Text) != ""
 			st.fullText.WriteString(ev.Text)
+			responseDigest.Text(ev.Text)
 		case "reasoning-delta":
 			st.reasoning.WriteString(ev.Text)
 		case "tool-call":
 			st.hasTool = true
+			responseDigest.Tool(ev.ToolCallID, ev.ToolName, toolCallArgs(ev.Input))
 			st.toolCalls = append(st.toolCalls, map[string]any{
 				"id":   ev.ToolCallID,
 				"type": "function",
@@ -477,6 +496,7 @@ func (s *Server) serveNonStream(w http.ResponseWriter, r *http.Request, body io.
 		return
 	}
 
+	completeChatSession(r, responseDigest)
 	message := map[string]any{"role": "assistant"}
 	if st.fullText.Len() > 0 {
 		message["content"] = st.fullText.String()

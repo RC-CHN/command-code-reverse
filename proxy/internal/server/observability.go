@@ -30,7 +30,8 @@ type Deps struct {
 	Probe func(ctx context.Context) error
 
 	// Sessions derives conversation-scoped identity; nil → random secret.
-	Sessions *session.Store
+	Sessions      *session.Store
+	Conversations *session.Resolver
 
 	// Metrics records request/token/cost accounting; nil disables it.
 	Metrics MetricsRecorder

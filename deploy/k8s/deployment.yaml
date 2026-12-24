@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commandcode-proxy
+spec:
+  replicas: 2
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: commandcode-proxy
+  template:
+    metadata:
+      labels:
+        app: commandcode-proxy
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: commandcode-proxy
+          image: ghcr.io/rc-chn/command-code-reverse/commandcode-proxy:0.3.8
+          ports:
+            - name: http
+              containerPort: 3050
+          envFrom:
+            - configMapRef:
+                name: commandcode-proxy-config
+            - secretRef:
+                name: commandcode-proxy-secrets
+            - secretRef:
+                name: commandcode-proxy-session
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          # Local readiness intentionally allows Redis outages; chat falls
+          # back to LRU. /readyz also probes upstream and can be used instead.
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5

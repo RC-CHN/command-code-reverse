@@ -1,0 +1,87 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: commandcode-session-redis
+spec:
+  selector:
+    app: commandcode-session-redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: redis
+  clusterIP: None
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: commandcode-session-redis
+spec:
+  serviceName: commandcode-session-redis
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commandcode-session-redis
+  template:
+    metadata:
+      labels:
+        app: commandcode-session-redis
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: redis
+          image: redis:7.4-alpine
+          command: [sh, -ec]
+          args:
+            - |
+              exec redis-server --appendonly yes --appendfsync everysec \
+                --save '' --maxmemory 64mb --maxmemory-policy noeviction \
+                --requirepass "$SESSION_REDIS_PASSWORD"
+          env:
+            - name: SESSION_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: commandcode-proxy-session
+                  key: SESSION_REDIS_PASSWORD
+          ports:
+            - name: redis
+              containerPort: 6379
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            exec:
+              command: [sh, -ec, 'REDISCLI_AUTH="$SESSION_REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: redis
+            initialDelaySeconds: 10
+            periodSeconds: 10
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        # Choose storageClassName explicitly if the cluster has no single default.
+        resources:
+          requests:
+            storage: 1Gi

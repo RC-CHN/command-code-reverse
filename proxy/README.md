@@ -4,10 +4,10 @@ Go 版 Command Code → OpenAI 兼容代理。把 `POST /alpha/generate`（NDJSO
 包装成标准 OpenAI 接口，可直接对接任何 OpenAI SDK / 生态工具。
 
 协议依据：`analysis/v1.32.2/README.md`（command-code@1.32.2 静态逆向 + 实测）。
-最新核对：[command-code@1.91.1](../analysis/v1.91.1/README.md)（聊天、CoT、Jev 和 ZDR 主协议保持兼容；已更新离线版本，新增 12 个可见模型并从兜底目录移除 Beam 免费版）。
+最新核对：[command-code@1.100.3](../analysis/v1.100.3/README.md)（会话识别与共享缓存已接入；网关 `/v1` 路径迁移、客户端升级错误分类和模型目录仍待跟进。聊天消息、CoT 与 Jev schema 保持兼容；离线版本和目录基线仍为 1.91.1）。
 现已提供原生 Jev 决策端点 `/v1/systemone`；Responses 端点仍待接入。
 此前的 [1.51.3 协议分析](../analysis/v1.51.3/README.md) 和 [真实上游验证](../analysis/v1.51.3/LIVE.md) 保留作为历史记录。
-零第三方依赖（标准库 only）。
+核心 HTTP 代理使用标准库；Redis 客户端使用 go-redis，测试使用 miniredis。
 
 ## 功能
 
@@ -125,8 +125,9 @@ passthrough 只使用调用者的 key，不轮换到配置池。
 避免上游注入默认 CLI 提示（此前实测约 7.6k 输入 token）。
 非空 system/developer 内容和显式缓存分段照常保留。
 请求头 project slug 和请求体工作目录使用相同的派生 Linux 路径。
-跨进程重启需要配置固定 `FINGERPRINT_SEED` 才能保持会话身份；这与
-`FINGERPRINT_ENABLED` 是否启用指纹上报相互独立。
+跨进程保持会话身份需要固定 `SESSION_SEED`（未设时沿用 `FINGERPRINT_SEED`）；
+无显式客户端 ID 的历史识别还依赖缓存记录。多 Pod 共享见下方会话配置。
+这与 `FINGERPRINT_ENABLED` 是否启用指纹上报相互独立。
 
 ## Docker
 
@@ -136,12 +137,22 @@ docker run --env-file ../.env -p 3050:3050 commandcode-proxy
 # 或 docker compose up（compose 读取 ../.env）
 ```
 
+需要 Redis 共享时，在 `../.env` 中设置固定 `SESSION_SEED` 和随机十六进制
+`SESSION_REDIS_PASSWORD`，运行：
+
+```bash
+docker compose --env-file ../.env -f docker-compose.yml -f docker-compose.redis.yml up -d --build
+```
+
+该示例只在容器网络内开放 Redis，使用具名卷和 AOF 持久化；Redis 尚未就绪也不阻塞代理启动。
+
 ## k8s 要点
 
 - 指纹放 Secret：`FINGERPRINT_SEED=<random>` → pod 重调度指纹不变，无需 PVC
 - 探针：liveness `/healthz`，readiness `/readyz`
 - 优雅退出：SIGTERM 后排空在途流（`SHUTDOWN_DRAIN_SECONDS`）
-- 单副本起步；多副本缓存亲和靠 Service `sessionAffinity`
+- 多副本共用固定 `SESSION_SEED` 和 Redis；无需为会话推断设置 Service 亲和
+- 完整 ConfigMap、Secret 模板、代理及 Redis 清单见 [部署方案](../deploy/k8s/README.md)
 
 ## 配置
 
@@ -180,6 +191,44 @@ docker run --env-file ../.env -p 3050:3050 commandcode-proxy
 |---|---|---|---|
 | `AUTH_MODE` | | `managed` | `managed`：下游用 `PROXY_API_KEY` 鉴权，CC key 留在服务端（k8s 推荐）；`passthrough`：下游直接传自己的 CC key（兼容旧代理） |
 | `PROXY_API_KEY` | managed 必填 | — | 下游客户端的鉴权 key。**永远不会被发往上游** |
+
+### 会话识别与共享缓存
+
+下游无需增加字段。首先读取其已有的有效会话头，按以下固定优先级选择：
+`CommandCode-Session-Id`、`X-Claude-Code-Session-Id`、`session-id`、`session_id`、
+`x-session-affinity`、`x-deepseek-harness-session-id`、`agent-session-id`、`x-session-id`。
+有效值为去除首尾空白后 1–256 个可打印 ASCII 字符，非 `null`/`undefined`，同名头只能有一个值。
+有效 ID 按认证身份稳定映射到网关格式，始终优先于缓存，不修改消息正文。
+
+没有有效 ID 时，匹配已成功完成的历史检查点；越长的匹配优先，未命中就新建会话。
+同一开场的独立首轮不会自动合并，成功回复不同可在下一轮区分。
+system/developer、模型、stream 和可选思考字段不参与匹配；文本、图片 URL、工具 ID、名称和参数参与摘要。
+文本字符串和等价 text 分块一致，工具 JSON 参数忽略对象键顺序；图片使用收到的完整 URL（包括 data URL），不下载图片。
+只在完整响应通过结束检查后写入检查点，失败或取消的响应不注册。流式输出增量计算摘要，不另存整段响应。
+
+| 环境变量 | 默认 | 说明 |
+|---|---|---|
+| `SESSION_CACHE_BACKEND` | 自动 | 有 Redis URL 用 `redis`，否则 `memory`；可显式选 `memory`、`redis`、`off` |
+| `SESSION_CACHE_TTL_SECONDS` | `86400` | 空闲过期秒数，命中续期；范围 1–2592000 |
+| `SESSION_CACHE_MAX_ENTRIES` | `32768` | 映射数上限，范围 1–1000000；每次成功回复最多新增两条，不是会话数量 |
+| `SESSION_SEED` | 沿用 `FINGERPRINT_SEED` | 固定私有种子；两者都为空时每次启动随机。Redis 模式必须设置固定种子 |
+| `SESSION_REDIS_URL` | 空 | `redis://[user:password@]host:6379/0` 或 TLS `rediss://...`，放 Secret |
+| `SESSION_REDIS_PREFIX` | `commandcode:session:v2` | Redis 命名空间，1–128 个 ASCII 字母、数字、冒号、下划线或连字符 |
+| `SESSION_REDIS_TIMEOUT_MS` | `200` | 单次 Redis 操作超时，范围 1–5000 ms |
+| `SESSION_REDIS_RETRY_SECONDS` | `5` | 后台重连及回补周期，范围 1–3600 秒 |
+
+Redis 可用时以共享记录为准，连接失败自动退回有界本地 LRU；后台自动重连并分批回补未过期记录，
+不延长其原有空闲期限。回补不使用额外无限队列，连接池最多 8 个连接。
+容量同时约束 Redis 命名空间和每个 Pod 的本地 LRU；满时淘汰较久未用的映射，因此不保证一定保留 24 小时。
+多 Pod 必须共用种子、Redis 前缀、TTL、容量和下游认证配置。可使用外部 Redis，当前不自动发现 Sentinel/Cluster。
+缓存仅保存带密钥摘要、随机 root 和时间，不保存正文、思考或明文凭据；不属于面板的请求日志或 LLM 内容缓存。
+
+边界：历史截断、摘要替换、改变旧消息或图片 URL 可能导致新会话；完全相同的历史不能可靠区分，
+已知冲突会停止匹配并新建会话。分区时各 Pod 只能使用自己的本地历史，不能保证全局一致。
+managed 模式共享同一个代理 key 的客户端属于同一认证主体；要可靠区分相同历史需由客户端提供会话 ID。
+`off` 关闭缓存，保留显式头优先和开场内容的确定性兜底，同开场可能合并。
+`threadId` 仍按对话派生，切换上游 key 不变；`x-session-id` 沿用账号作用域，换 key 时变化。
+上游 `session_id_required` 保留为 400 和原错误码；SSE 开始后返回流内错误，不轮换或熔断 key。
 
 ### 指纹（可选伪装，协议不强制）
 

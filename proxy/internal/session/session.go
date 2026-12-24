@@ -1,10 +1,8 @@
-// Package session derives upstream session identity from the conversation
-// root instead of wall-clock rotation. The upstream can reconstruct
-// conversations by prefix-matching message histories, so session identity
-// must be stable within one conversation and fresh across conversations —
-// timers get both wrong. Derivation is stateless: HMAC(secret, parts) with
-// the secret coming from FINGERPRINT_SEED (or random per boot, which is
-// itself CLI-like: a restarted CLI opens new sessions).
+// Package session recognizes conversations from explicit client IDs or
+// completed transcript checkpoints, then derives upstream identifiers.
+// Identifier derivation is stateless; inference uses a bounded optional cache.
+// The secret comes from SESSION_SEED (falling back to FINGERPRINT_SEED), or
+// is random per boot when neither is configured.
 //
 // Two scopes (design: thread = conversation, session = account login):
 //   - ThreadID(root)       — stable across key spills mid-conversation

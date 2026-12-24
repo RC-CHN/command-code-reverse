@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: commandcode-proxy
+spec:
+  selector:
+    app: commandcode-proxy
+  ports:
+    - name: http
+      port: 3050
+      targetPort: http
+  type: ClusterIP

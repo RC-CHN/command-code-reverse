@@ -29,7 +29,14 @@ type Server struct {
 // New builds the root handler with all routes mounted.
 func New(cfg *config.Config, deps Deps, renderMetrics func() string) http.Handler {
 	if deps.Sessions == nil {
-		deps.Sessions = session.NewStore("")
+		deps.Sessions = session.NewStore(cfg.SessionSeed)
+	}
+	if deps.Conversations == nil {
+		var cache session.Cache
+		if cfg.SessionCacheBackend != "off" {
+			cache = session.NewMemoryCache(cfg.SessionCacheMaxEntries, cfg.SessionCacheTTL)
+		}
+		deps.Conversations = session.NewResolver(deps.Sessions, cache)
 	}
 	s := &Server{cfg: cfg, deps: deps, renderMetrics: renderMetrics}
 	s.models = newModelCatalog(deps.FetchModels)

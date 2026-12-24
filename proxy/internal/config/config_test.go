@@ -19,6 +19,8 @@ func isolate(t *testing.T) {
 		"FINGERPRINT_ENABLED", "FINGERPRINT_SEED", "FINGERPRINT_STATE_FILE", "FINGERPRINT_SESSION_IDLE_SECONDS",
 		"HOST", "PORT", "LOG_FORMAT", "LOG_LEVEL", "MAX_BODY_BYTES",
 		"DASHBOARD_ENABLED", "DASHBOARD_API_KEY", "DASHBOARD_RECENT_REQUESTS",
+		"SESSION_SEED", "SESSION_CACHE_BACKEND", "SESSION_CACHE_TTL_SECONDS", "SESSION_CACHE_MAX_ENTRIES",
+		"SESSION_REDIS_URL", "SESSION_REDIS_PREFIX", "SESSION_REDIS_TIMEOUT_MS", "SESSION_REDIS_RETRY_SECONDS",
 	} {
 		t.Setenv(k, "")
 		_ = os.Unsetenv(k)
@@ -82,9 +84,61 @@ func TestLoadDefaults(t *testing.T) {
 	if c.ZDR {
 		t.Error("ZDR must be opt-in")
 	}
+	if c.SessionCacheBackend != "memory" || c.SessionCacheTTL.Hours() != 24 || c.SessionCacheMaxEntries != 32768 {
+		t.Fatal("unexpected conversation cache defaults")
+	}
 	if c.JevUnlockMaxOptions || c.JevTimeout.Seconds() != 90 || c.JevMaxResponseBytes != 8<<20 {
 		t.Fatal("unexpected Jev defaults")
 	}
+}
+
+func TestSessionCacheConfiguration(t *testing.T) {
+	t.Run("custom idle TTL and capacity", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("COMMAND_CODE_API_KEY", "k")
+		t.Setenv("PROXY_API_KEY", "p")
+		t.Setenv("SESSION_CACHE_TTL_SECONDS", "3600")
+		t.Setenv("SESSION_CACHE_MAX_ENTRIES", "128")
+		cfg, err := Load()
+		if err != nil || cfg.SessionCacheTTL.Seconds() != 3600 || cfg.SessionCacheMaxEntries != 128 {
+			t.Fatalf("custom cache limits ignored: %v", err)
+		}
+	})
+	for _, tc := range []struct{ key, value string }{
+		{"SESSION_CACHE_BACKEND", "unknown"}, {"SESSION_CACHE_TTL_SECONDS", "0"},
+		{"SESSION_CACHE_TTL_SECONDS", "2592001"}, {"SESSION_CACHE_MAX_ENTRIES", "1000001"},
+		{"SESSION_REDIS_TIMEOUT_MS", "5001"}, {"SESSION_REDIS_RETRY_SECONDS", "0"},
+		{"SESSION_REDIS_PREFIX", "bad{namespace}"},
+	} {
+		t.Run(tc.key+tc.value, func(t *testing.T) {
+			isolate(t)
+			t.Setenv("COMMAND_CODE_API_KEY", "k")
+			t.Setenv("PROXY_API_KEY", "p")
+			t.Setenv(tc.key, tc.value)
+			if _, err := Load(); err == nil {
+				t.Fatal("invalid cache configuration accepted")
+			}
+		})
+	}
+	t.Run("auto redis and shared seed", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("COMMAND_CODE_API_KEY", "k")
+		t.Setenv("PROXY_API_KEY", "p")
+		t.Setenv("SESSION_REDIS_URL", "redis://redis:6379/0")
+		if _, err := Load(); err == nil {
+			t.Fatal("shared Redis without a stable seed accepted")
+		}
+		t.Setenv("FINGERPRINT_SEED", "shared")
+		cfg, err := Load()
+		if err != nil || cfg.SessionCacheBackend != "redis" || cfg.SessionSeed != "shared" {
+			t.Fatalf("auto Redis: %v", err)
+		}
+		t.Setenv("SESSION_SEED", "session-only")
+		cfg, err = Load()
+		if err != nil || cfg.SessionSeed != "session-only" {
+			t.Fatal("dedicated session seed did not win")
+		}
+	})
 }
 
 func TestJevConfiguration(t *testing.T) {

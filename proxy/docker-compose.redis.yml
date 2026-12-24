@@ -1,0 +1,40 @@
+# Run with: docker compose --env-file ../.env -f docker-compose.yml \
+#   -f docker-compose.redis.yml up -d --build
+services:
+  commandcode-proxy:
+    environment:
+      SESSION_CACHE_BACKEND: redis
+      SESSION_SEED: ${SESSION_SEED:?Set SESSION_SEED in ../.env}
+      SESSION_REDIS_URL: redis://:${SESSION_REDIS_PASSWORD:?Set a random hex SESSION_REDIS_PASSWORD}@session-redis:6379/0
+      SESSION_CACHE_TTL_SECONDS: ${SESSION_CACHE_TTL_SECONDS:-86400}
+      SESSION_CACHE_MAX_ENTRIES: ${SESSION_CACHE_MAX_ENTRIES:-32768}
+      SESSION_REDIS_PREFIX: ${SESSION_REDIS_PREFIX:-commandcode:session:v2}
+      SESSION_REDIS_TIMEOUT_MS: ${SESSION_REDIS_TIMEOUT_MS:-200}
+      SESSION_REDIS_RETRY_SECONDS: ${SESSION_REDIS_RETRY_SECONDS:-5}
+    # Redis is deliberately not a health dependency: the local cache works
+    # during startup outages and the proxy reconnects in the background.
+  session-redis:
+    image: redis:7.4-alpine
+    environment:
+      SESSION_REDIS_PASSWORD: ${SESSION_REDIS_PASSWORD:?Set a random hex SESSION_REDIS_PASSWORD}
+    command:
+      - sh
+      - -ec
+      - |
+        exec redis-server --appendonly yes --appendfsync everysec \
+          --save '' --maxmemory 64mb --maxmemory-policy noeviction \
+          --requirepass "$$SESSION_REDIS_PASSWORD"
+    volumes:
+      - session-redis-data:/data
+    mem_limit: 128m
+    cpus: 0.5
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$SESSION_REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    # No host port: accessible only on the Compose network.
+
+volumes:
+  session-redis-data:

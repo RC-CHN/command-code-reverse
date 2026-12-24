@@ -68,8 +68,23 @@ func main() {
 
 	// Fill-first key pool with circuit breaking. Passthrough hints bypass
 	// pooling inside keypool.Generate. Session identity derives from the
-	// conversation root, keyed by the fingerprint seed when configured.
-	sessions := session.NewStore(cfg.FingerprintSeed)
+	// conversation root, keyed by SESSION_SEED (or FINGERPRINT_SEED).
+	sessions := session.NewStore(cfg.SessionSeed)
+	var sessionCache session.Cache
+	switch cfg.SessionCacheBackend {
+	case "redis":
+		remote, err := session.NewRedisCache(cfg.SessionRedisURL, cfg.SessionRedisPrefix, cfg.SessionCacheMaxEntries, cfg.SessionCacheTTL, cfg.SessionRedisTimeout)
+		if err != nil {
+			slog.Error("session cache configuration invalid", "error", err)
+			os.Exit(1)
+		}
+		shared := session.NewSharedCache(bgCtx, remote, cfg.SessionCacheMaxEntries, cfg.SessionCacheTTL, cfg.SessionRedisTimeout, cfg.SessionRedisRetry)
+		defer func() { _ = shared.Close() }()
+		sessionCache = shared
+	case "memory":
+		sessionCache = session.NewMemoryCache(cfg.SessionCacheMaxEntries, cfg.SessionCacheTTL)
+	}
+	conversations := session.NewResolver(sessions, sessionCache)
 	upstream := keypool.New(client, sessions, cfg.APIKeys, keypool.BreakerPolicy{})
 	systemOne := keypool.NewSystemOne(client, sessions, cfg.APIKeys, keypool.BreakerPolicy{}, cfg.JevMaxResponseBytes)
 
@@ -106,11 +121,12 @@ func main() {
 		Probe: func(ctx context.Context) error {
 			return client.Whoami(ctx, cfg.APIKeys[0])
 		},
-		Sessions:   sessions,
-		Metrics:    recorder,
-		FetchUsage: client.Usage,
-		Routing:    upstream.Routing,
-		JevRouting: systemOne.Routing,
+		Sessions:      sessions,
+		Conversations: conversations,
+		Metrics:       recorder,
+		FetchUsage:    client.Usage,
+		Routing:       upstream.Routing,
+		JevRouting:    systemOne.Routing,
 	}
 
 	handler := server.New(cfg, deps, renderMetrics)
@@ -131,6 +147,8 @@ func main() {
 			"ccVersion", versionTracker.String(),
 			"zdr", cfg.ZDR,
 			"jevUnlockMaxOptions", cfg.JevUnlockMaxOptions,
+			"sessionCache", cfg.SessionCacheBackend,
+			"sessionCacheTTL", cfg.SessionCacheTTL,
 		)
 		if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err

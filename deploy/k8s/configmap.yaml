@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: commandcode-proxy-config
+data:
+  AUTH_MODE: managed
+  HOST: 0.0.0.0
+  PORT: "3050"
+  FINGERPRINT_ENABLED: "false"
+  METRICS_ENABLED: "true"
+  LOG_FORMAT: json
+  LOG_LEVEL: info
+  SHUTDOWN_DRAIN_SECONDS: "30"
+  SESSION_CACHE_BACKEND: redis
+  SESSION_CACHE_TTL_SECONDS: "86400"
+  SESSION_CACHE_MAX_ENTRIES: "32768"
+  SESSION_REDIS_PREFIX: commandcode:session:v2
+  SESSION_REDIS_TIMEOUT_MS: "200"
+  SESSION_REDIS_RETRY_SECONDS: "5"

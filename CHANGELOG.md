@@ -6,6 +6,21 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Prefer valid client conversation headers and infer missing IDs from completed
+  history checkpoints. Keep callers isolated and stream response digests without
+  retaining bodies. Default to a bounded local LRU with a configurable 24-hour
+  idle TTL and 32768 mappings. Optional Redis shares mappings across Pods, falls
+  back locally on failure, and reconnects with bounded backfill that preserves
+  expiry and detects conflicts. Add environment-only configuration, Compose
+  overlay and Kubernetes deployment examples.
+
+### Fixed
+
+- Preserve upstream `session_id_required` as HTTP 400 with its error code, or
+  as an SSE error after output starts, without rotating or circuit-breaking keys.
+
 ## [v0.3.7] - 2026-11-20
 
 ### Changed
@@ -461,6 +476,6 @@ Initial release.
 
 ### Notes
 
-- Zero third-party Go dependencies (standard library only).
+- HTTP handling uses the Go standard library; Redis support uses go-redis, with miniredis for tests.
 - Anthropic protocol is intentionally not supported.
 - Billing enforcement lives upstream; the proxy never bypasses quotas.
