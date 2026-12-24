@@ -1,0 +1,20 @@
+{
+  "package": "command-code",
+  "baseline": "1.91.1",
+  "version": "1.100.3",
+  "checkedAt": "2026-12-24T06:54:48.643731+00:00",
+  "metadataURL": "https://registry.npmjs.org/command-code/1.100.3",
+  "tarballURL": "https://registry.npmjs.org/command-code/-/command-code-1.100.3.tgz",
+  "registryLatest": "1.100.3",
+  "integrityVerified": true,
+  "sha1Verified": true,
+  "tarballSHA256": "a41ef3fbd787fd3f1eafa885c77a0483e8864a95e43caf6596c9a58e3a7ad18a",
+  "cliSHA256": "3d68ac99d186615cff8db44c3354816e916e28e535a87e2b363f774f18f1fd36",
+  "baselineCLI_SHA256": "18352db218621b984d1b3d176185ff454d1f98090978e285ea13c9bb44ab03d4",
+  "extractedPath": "references/command-code-npm/extracted-1.100.3",
+  "executedCLI": false,
+  "publishedAt": "2026-12-24T01:52:49.963Z",
+  "beautifiedSHA256": "675914ac33df4d468787d6cefe41f4871eaeb0e56c6f7c03dffc465f6000670a",
+  "formatter": "Prettier 3.6.2 (--ignore-path /dev/null --parser babel)",
+  "analysisScope": "Static comparison against 1.91.1; no functional proxy changes or live requests"
+}

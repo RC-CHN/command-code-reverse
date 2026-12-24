@@ -1,0 +1,5835 @@
+{
+  "baseline": "1.91.1",
+  "version": "1.100.3",
+  "parser": "Prettier 3.6.2 Babel parser; static only",
+  "scope": "Gateway chat, reasoning replay, stream termination, errors, auth headers, endpoint constants, usage, Jev and embedded client catalog; selected CLI/BYOK changes only.",
+  "normalizationNote": "Only Jev schemas are asserted AST-equal after explicitly listed identifier renames and matching zod imports. Function text hashes do not prove equality of transitive dependencies or server behavior.",
+  "summary": {
+    "previouslyTrackedFunctions": 87,
+    "stillPresent": 87,
+    "textIdentical": 38,
+    "addedCatalogEntries": 22,
+    "addedVisibleCatalogEntries": 19,
+    "affectedProxyFallbackEntries": 4
+  },
+  "functionEvidence": {
+    "isThinkingEffort": {
+      "baseline": {
+        "line": 3938,
+        "endLine": 3940,
+        "sha256": "efac41188b11f987afacf0543770268954e31bc79497835079efbdf9852a0999"
+      },
+      "current": {
+        "line": 5997,
+        "endLine": 5999,
+        "sha256": "5f533d6a9373a24bc9267b06140cd87b2737516e888bd8f5a0afef94f540f6fe"
+      },
+      "textIdentical": false
+    },
+    "getApiBaseUrl": {
+      "baseline": {
+        "line": 3994,
+        "endLine": 4005,
+        "sha256": "0247b5522ec215f3254f93ce5fedd7d821a2ea7c25aa096db2d444a01b505763"
+      },
+      "current": {
+        "line": 5946,
+        "endLine": 5957,
+        "sha256": "0247b5522ec215f3254f93ce5fedd7d821a2ea7c25aa096db2d444a01b505763"
+      },
+      "textIdentical": true
+    },
+    "parseModelCatalog": {
+      "baseline": {
+        "line": 4219,
+        "endLine": 4260,
+        "sha256": "c5700235bcb0b67a666fceacab1a5c6a90767eefba05930704bd31b578f72a5b"
+      },
+      "current": {
+        "line": 3267,
+        "endLine": 3308,
+        "sha256": "cc33b2c0104de6db0013e5e486d95dd011314cf580e00a3ec517870ca8b1574d"
+      },
+      "textIdentical": false
+    },
+    "buildCatalogFeatureRoles": {
+      "baseline": {
+        "line": 4407,
+        "endLine": 4424,
+        "sha256": "f0c276805c4ccfe60dccd8c56c95370bb4e83b17a4fd9cb6dcb54c04849d7ee6"
+      },
+      "current": {
+        "line": 3455,
+        "endLine": 3472,
+        "sha256": "6a20805b026824098f9c521f54d955426dcd353959988b6e658163f6e5159e72"
+      },
+      "textIdentical": false
+    },
+    "fetchUsageCredits": {
+      "baseline": {
+        "line": 6742,
+        "endLine": 6753,
+        "sha256": "81f0130a63c5b256b893d6f7e4f56bc1b529a48fa38029e2b3b3df01fadffc79"
+      },
+      "current": {
+        "line": 7222,
+        "endLine": 7233,
+        "sha256": "8f93f70fdd1bcccaa426029e6aa1023d2970be86db0a3f367fb749d11703b4f6"
+      },
+      "textIdentical": false
+    },
+    "fetchUsageSubscription": {
+      "baseline": {
+        "line": 6760,
+        "endLine": 6771,
+        "sha256": "f0d788517286697cbd7ba649390e9fac2e1f49f6fb240116bfbb632eb44dc8e1"
+      },
+      "current": {
+        "line": 7240,
+        "endLine": 7251,
+        "sha256": "44030bad05738fe651476ba7211690b58561ba780c5349d9e61278afebf1b76b"
+      },
+      "textIdentical": false
+    },
+    "fetchUsageWhoami": {
+      "baseline": {
+        "line": 6772,
+        "endLine": 6777,
+        "sha256": "df16570623877b84b35f512be93b9f4062a1dddc1969decf74d1e4cf0217f2eb"
+      },
+      "current": {
+        "line": 7252,
+        "endLine": 7257,
+        "sha256": "bdfa8bab0cd184d519322173f302a0ac58bfa083dcf37030fb931e671055dee4"
+      },
+      "textIdentical": false
+    },
+    "fetchUsageSummary": {
+      "baseline": {
+        "line": 6778,
+        "endLine": 6786,
+        "sha256": "5d62d319b87f43c850f82c8e01b40deba90c6bb6d1f9bece07c8d4580a55edcb"
+      },
+      "current": {
+        "line": 7258,
+        "endLine": 7266,
+        "sha256": "39655dd9eacaa3cb1489f699ee384bc4d1aadd81f54f7b432d7fe47959ba315d"
+      },
+      "textIdentical": false
+    },
+    "fetchUsageData": {
+      "baseline": {
+        "line": 6787,
+        "endLine": 6818,
+        "sha256": "fad9bbf33d2b5e3a4e0a7e0fe254e8c1277f47765a4b7f77f6d7246bbdb5a6eb"
+      },
+      "current": {
+        "line": 7267,
+        "endLine": 7298,
+        "sha256": "8dca863060060b3df9a1b150c3d42dc30d928238041824db96bbec85bc1e3e80"
+      },
+      "textIdentical": false
+    },
+    "projectUsageView": {
+      "baseline": {
+        "line": 6849,
+        "endLine": 6894,
+        "sha256": "d00930d09ebde61cdff41a9af591733d0839e8ecb99ce69770d7e38bba0786ab"
+      },
+      "current": {
+        "line": 7329,
+        "endLine": 7375,
+        "sha256": "f35e9a817f654f194955c98babd573038ad2bac0bb31279b84fcf4995749f1b0"
+      },
+      "textIdentical": false
+    },
+    "getSupportedEfforts": {
+      "baseline": {
+        "line": 7207,
+        "endLine": 7212,
+        "sha256": "32e01dfaab414917e246936be5036b7e9fdfbb63af1a968fb387ac59345db0be"
+      },
+      "current": {
+        "line": 3530,
+        "endLine": 3535,
+        "sha256": "32e01dfaab414917e246936be5036b7e9fdfbb63af1a968fb387ac59345db0be"
+      },
+      "textIdentical": true
+    },
+    "modelSupportsReasoningEffort": {
+      "baseline": {
+        "line": 7213,
+        "endLine": 7215,
+        "sha256": "619804666adb27e5dda1613668879d5ff51e2e4b2abb3b191e7ca984c99a1a61"
+      },
+      "current": {
+        "line": 3536,
+        "endLine": 3538,
+        "sha256": "619804666adb27e5dda1613668879d5ff51e2e4b2abb3b191e7ca984c99a1a61"
+      },
+      "textIdentical": true
+    },
+    "evaluateModelAccess": {
+      "baseline": {
+        "line": 7284,
+        "endLine": 7302,
+        "sha256": "13a9b546d219a5bc35d019e12cb3ec5ed58bb819085c20fc17e740148c6a044e"
+      },
+      "current": {
+        "line": 8096,
+        "endLine": 8114,
+        "sha256": "6f65cf949487d0d1add0dd6d75dfff0548fdd1ed50f844d60506745c418119e5"
+      },
+      "textIdentical": false
+    },
+    "defaultFeatureModel": {
+      "baseline": {
+        "line": 7446,
+        "endLine": 7457,
+        "sha256": "b0f322074c732d67e50aadafcf24d22d0961261858fb3f4f9691c584eeb2931b"
+      },
+      "current": {
+        "line": 8264,
+        "endLine": 8275,
+        "sha256": "b0f322074c732d67e50aadafcf24d22d0961261858fb3f4f9691c584eeb2931b"
+      },
+      "textIdentical": true
+    },
+    "resolveFeatureModel": {
+      "baseline": {
+        "line": 7458,
+        "endLine": 7493,
+        "sha256": "1cc3782b10a9809f127692de15d085a9403c3d328c1406fae1e1a0371746ec75"
+      },
+      "current": {
+        "line": 8276,
+        "endLine": 8311,
+        "sha256": "4f32515a6bcc90fae30afe203267ac6d594f8c52df133ee3a6648f06d80be4d6"
+      },
+      "textIdentical": false
+    },
+    "freeModelForcingTransition": {
+      "baseline": {
+        "line": 7494,
+        "endLine": 7499,
+        "sha256": "5d7eb57a2760d016ddc8ef2b58ab59a49c0b52257418520d841eaa05bf03b346"
+      },
+      "current": {
+        "line": 8312,
+        "endLine": 8317,
+        "sha256": "5d7eb57a2760d016ddc8ef2b58ab59a49c0b52257418520d841eaa05bf03b346"
+      },
+      "textIdentical": true
+    },
+    "getGoalAutoContinueSync": {
+      "baseline": {
+        "line": 7921,
+        "endLine": 7923,
+        "sha256": "9ccdc57a9a0387addba4dde0e9bf2a29a37f2a4e05568d686f5436a7747a86a7"
+      },
+      "current": {
+        "line": 8754,
+        "endLine": 8756,
+        "sha256": "9ccdc57a9a0387addba4dde0e9bf2a29a37f2a4e05568d686f5436a7747a86a7"
+      },
+      "textIdentical": true
+    },
+    "validateCommandApiKey": {
+      "baseline": {
+        "line": 8151,
+        "endLine": 8168,
+        "sha256": "930c8f52aed7656a373c05ccf471ba1161e556380401cac289f501b6fa448dea"
+      },
+      "current": {
+        "line": 33420,
+        "endLine": 33437,
+        "sha256": "d7f440371f1739755c507a84e2374a27568cf4b4f1f275552c8994ddc8fb72e7"
+      },
+      "textIdentical": false
+    },
+    "isCommandApiKeyRejected": {
+      "baseline": {
+        "line": 8169,
+        "endLine": 8171,
+        "sha256": "a40d3da0c643f991197f687a571fa773054d7d54ec7c2427f6077273a7a8d541"
+      },
+      "current": {
+        "line": 33438,
+        "endLine": 33440,
+        "sha256": "a40d3da0c643f991197f687a571fa773054d7d54ec7c2427f6077273a7a8d541"
+      },
+      "textIdentical": true
+    },
+    "validateStoredCommandApiKey": {
+      "baseline": {
+        "line": 9447,
+        "endLine": 9456,
+        "sha256": "fff50e540070d50f2220ce5679295ed8263eaa51c1dfd7a44fd226db4dde590e"
+      },
+      "current": {
+        "line": 34409,
+        "endLine": 34418,
+        "sha256": "e60543747ab86b6f81dad2b5f06a0cef2fdefde3d04838a014dba6df2dbc6077"
+      },
+      "textIdentical": false
+    },
+    "checkExistingCommandAuth": {
+      "baseline": {
+        "line": 9457,
+        "endLine": 9472,
+        "sha256": "dd30947c7ef25aea5178cb12964125036e631db6e64f2f4f797b8c9c18b36a58"
+      },
+      "current": {
+        "line": 34419,
+        "endLine": 34434,
+        "sha256": "afd46f24985cbf0c83fac8c4ac367ac2da99c53b397928f64c5e9ad05b9996a1"
+      },
+      "textIdentical": false
+    },
+    "parseWindowLimitError": {
+      "baseline": {
+        "line": 9778,
+        "endLine": 9800,
+        "sha256": "f32117973b157a2643163c4ce701c510368d995b98e84dcab69bce5c50245310"
+      },
+      "current": {
+        "line": 4336,
+        "endLine": 4359,
+        "sha256": "ef5b425d8e431074275ccae0211ca1e12766a138957257bdaceaf5c97ead7325"
+      },
+      "textIdentical": false
+    },
+    "reasoningTagAt": {
+      "baseline": {
+        "line": 29304,
+        "endLine": 29308,
+        "sha256": "65a03267f9f717e1c19a157568804706f0de624ae0169265972aa6b47c4aa3d1"
+      },
+      "current": {
+        "line": 35455,
+        "endLine": 35459,
+        "sha256": "65a03267f9f717e1c19a157568804706f0de624ae0169265972aa6b47c4aa3d1"
+      },
+      "textIdentical": true
+    },
+    "stripThinkTags": {
+      "baseline": {
+        "line": 29309,
+        "endLine": 29328,
+        "sha256": "c78325d4437a7d26d354ba01ee859107f094c4d3f0058f23ac941b168b4a3a13"
+      },
+      "current": {
+        "line": 35460,
+        "endLine": 35479,
+        "sha256": "b600b8d6156e536171418476afa0976a080aa155687ef9dc855b4afe25b022be"
+      },
+      "textIdentical": false
+    },
+    "parseVerdict": {
+      "baseline": {
+        "line": 29329,
+        "endLine": 29344,
+        "sha256": "3d01459ee88ed08e19ffad503e712973eff15d34fa07a815a565bfd4703942a4"
+      },
+      "current": {
+        "line": 35480,
+        "endLine": 35495,
+        "sha256": "3d01459ee88ed08e19ffad503e712973eff15d34fa07a815a565bfd4703942a4"
+      },
+      "textIdentical": true
+    },
+    "requestVerdict": {
+      "baseline": {
+        "line": 29363,
+        "endLine": 29405,
+        "sha256": "128532ac0ea8cda0383f4495887bbc8d53eee2dd100bde3c10f019088c8fd5dc"
+      },
+      "current": {
+        "line": 35514,
+        "endLine": 35556,
+        "sha256": "7575f3907e6ff86b3224ddcc24c7ec09d5fd3da90bfe1fc57090543902ae808f"
+      },
+      "textIdentical": false
+    },
+    "verifyGoalCompletion": {
+      "baseline": {
+        "line": 29406,
+        "endLine": 29409,
+        "sha256": "58bd4eb87d03dae16585b3b4d22e75bf4e01d2015eaa0a933227e9bc6e11a6d8"
+      },
+      "current": {
+        "line": 35557,
+        "endLine": 35560,
+        "sha256": "58bd4eb87d03dae16585b3b4d22e75bf4e01d2015eaa0a933227e9bc6e11a6d8"
+      },
+      "textIdentical": true
+    },
+    "imageSizesOf": {
+      "baseline": {
+        "line": 29491,
+        "endLine": 29505,
+        "sha256": "64d267b19601630d609ecfec3ed40bdbed8e6f662156e9f02fb370a28dbdc648"
+      },
+      "current": {
+        "line": 3648,
+        "endLine": 3662,
+        "sha256": "64d267b19601630d609ecfec3ed40bdbed8e6f662156e9f02fb370a28dbdc648"
+      },
+      "textIdentical": true
+    },
+    "imageBytesOf": {
+      "baseline": {
+        "line": 29506,
+        "endLine": 29508,
+        "sha256": "a1d083be306ee8ab9f525912259fc0a1f4f6b4d61a30fe201a7eda8751012ff0"
+      },
+      "current": {
+        "line": 3663,
+        "endLine": 3665,
+        "sha256": "a1d083be306ee8ab9f525912259fc0a1f4f6b4d61a30fe201a7eda8751012ff0"
+      },
+      "textIdentical": true
+    },
+    "chooseDrops": {
+      "baseline": {
+        "line": 29509,
+        "endLine": 29521,
+        "sha256": "5e96d40cb0831ded223245590688803d9f37b2f8fca06ba5ceba06849441bc09"
+      },
+      "current": {
+        "line": 3666,
+        "endLine": 3678,
+        "sha256": "9962bac19ee0afd71807bc4b0d5888edba340a203b5a88ff990bb02bba904881"
+      },
+      "textIdentical": false
+    },
+    "takeImage": {
+      "baseline": {
+        "line": 29522,
+        "endLine": 29528,
+        "sha256": "9b6b06b7b2c1a6620cfd94f5651abc506b2ef72662c54088ccb536d127b86f84"
+      },
+      "current": {
+        "line": 3679,
+        "endLine": 3685,
+        "sha256": "9b6b06b7b2c1a6620cfd94f5651abc506b2ef72662c54088ccb536d127b86f84"
+      },
+      "textIdentical": true
+    },
+    "dropToolResultImages": {
+      "baseline": {
+        "line": 29529,
+        "endLine": 29535,
+        "sha256": "65d6b41536146898df209f1e19328be759e4a79584923ba498a592177ab6ffe2"
+      },
+      "current": {
+        "line": 3686,
+        "endLine": 3692,
+        "sha256": "4533d056264037f9de649ba3a70bfe9c86fb91cff3b3e3bbdbdc6d27afbaefdc"
+      },
+      "textIdentical": false
+    },
+    "dropMessageImages": {
+      "baseline": {
+        "line": 29536,
+        "endLine": 29547,
+        "sha256": "3e61327b1fc02788684f14cff7a696933139a78d69ee746ef2e62541acc5246b"
+      },
+      "current": {
+        "line": 3693,
+        "endLine": 3704,
+        "sha256": "0cc67c38a027a390a6860cbf83967076c5e0ec806d684b2ce38d51310f2ac94a"
+      },
+      "textIdentical": false
+    },
+    "imgCompact": {
+      "baseline": {
+        "line": 29548,
+        "endLine": 29579,
+        "sha256": "b5b67cdfc98c80792a280b04c34bb79ebb464b0350de85062d35396abecca3c2"
+      },
+      "current": {
+        "line": 3705,
+        "endLine": 3736,
+        "sha256": "9f95e62cd1a915738072b5445fbea51e92098558d9bcc7d2caf7c59a2330b5a9"
+      },
+      "textIdentical": false
+    },
+    "hoistToolResultImages": {
+      "baseline": {
+        "line": 29722,
+        "endLine": 29758,
+        "sha256": "029c6453b5b5fdb9fdce8712dc4419b353598e3ca922b8b8629905f935b2227d"
+      },
+      "current": {
+        "line": 3887,
+        "endLine": 3923,
+        "sha256": "29b8ad62eb8393a75938d95aa707ff6d3a4f42c9bee2852b57da83261515c6bc"
+      },
+      "textIdentical": false
+    },
+    "prepareForSend": {
+      "baseline": {
+        "line": 29759,
+        "endLine": 29798,
+        "sha256": "3d17ef17ef013684a1277a40eab66ebb5f4e98420e5c94ca6b5c05bcf02794b9"
+      },
+      "current": {
+        "line": 3924,
+        "endLine": 3963,
+        "sha256": "3deab6940ee8a084c339a90f4fe6de12fddd484fa93b88c3942225ed177db7ab"
+      },
+      "textIdentical": false
+    },
+    "readErrorText": {
+      "baseline": {
+        "line": 29806,
+        "endLine": 29813,
+        "sha256": "d2d9e9061407926e4495c6af800d60dc5f6f1c755c1da080d13d0252a9154ec5"
+      },
+      "current": {
+        "line": 3971,
+        "endLine": 3978,
+        "sha256": "d2d9e9061407926e4495c6af800d60dc5f6f1c755c1da080d13d0252a9154ec5"
+      },
+      "textIdentical": true
+    },
+    "isRequestTooLargeError": {
+      "baseline": {
+        "line": 29814,
+        "endLine": 29817,
+        "sha256": "72468337bfdb5352d6d26a866946a0645d18cd625e908589c1ae492d4aad2ff4"
+      },
+      "current": {
+        "line": 3979,
+        "endLine": 3982,
+        "sha256": "02a6d3a8fdb35c14f56edbf3c6ca8cede10c39ed30f9c3ef8a9f9f59eb13ff28"
+      },
+      "textIdentical": false
+    },
+    "isWorkerResourceError": {
+      "baseline": {
+        "line": 29818,
+        "endLine": 29821,
+        "sha256": "2ec472433c25a684d37338316db7d7e4c340f81ec5233df121ce3d1356ed7eb5"
+      },
+      "current": {
+        "line": 3983,
+        "endLine": 3986,
+        "sha256": "1beb9277ba61f7c96172c26e72f2f895e3cc9b9eb15bcd53384210db04897685"
+      },
+      "textIdentical": false
+    },
+    "isModelCallRetryable": {
+      "baseline": {
+        "line": 29826,
+        "endLine": 29833,
+        "sha256": "397fd67062738d7d5cf07084ee380255475d49b3cf0313d0224e34f563364428"
+      },
+      "current": {
+        "line": 4441,
+        "endLine": 4448,
+        "sha256": "397fd67062738d7d5cf07084ee380255475d49b3cf0313d0224e34f563364428"
+      },
+      "textIdentical": true
+    },
+    "callModelWithRetry": {
+      "baseline": {
+        "line": 29834,
+        "endLine": 29887,
+        "sha256": "740fdca975be879adfc334b6e8a38a532eeb18506ba27fe7a250317bb6c685aa"
+      },
+      "current": {
+        "line": 4449,
+        "endLine": 4502,
+        "sha256": "2dfce88e7a4b302667834cceefeef37a3eda7b00a45d2130065426f18e383856"
+      },
+      "textIdentical": false
+    },
+    "stripThinkingFrom": {
+      "baseline": {
+        "line": 29950,
+        "endLine": 29964,
+        "sha256": "f4019937b5b529400c90e2c24594b1167bdd8c84db3c19cd9b8e9634ed2ab19e"
+      },
+      "current": {
+        "line": 4593,
+        "endLine": 4607,
+        "sha256": "f4019937b5b529400c90e2c24594b1167bdd8c84db3c19cd9b8e9634ed2ab19e"
+      },
+      "textIdentical": true
+    },
+    "isRefusalFinishReason": {
+      "baseline": {
+        "line": 36152,
+        "endLine": 36154,
+        "sha256": "07b90cbc8af54f9a7be475035f713a90befc06a8736ba85793530b3bfc5b6104"
+      },
+      "current": {
+        "line": 40949,
+        "endLine": 40951,
+        "sha256": "9f8bec56cdff996359640240abf5a861c2d6f9437c825315cea5558887e49c64"
+      },
+      "textIdentical": false
+    },
+    "isSizeFailure": {
+      "baseline": {
+        "line": 36344,
+        "endLine": 36346,
+        "sha256": "e7f46ea17ad3d47f9bec8918829a2617b6fa613c224b20c8ad53527fd20b2b3d"
+      },
+      "current": {
+        "line": 41032,
+        "endLine": 41034,
+        "sha256": "e7f46ea17ad3d47f9bec8918829a2617b6fa613c224b20c8ad53527fd20b2b3d"
+      },
+      "textIdentical": true
+    },
+    "requestBytes": {
+      "baseline": {
+        "line": 36347,
+        "endLine": 36356,
+        "sha256": "0764d415e1a7cd078310c0d93673cb4cb41a866038a4cea077b36430acf7aef5"
+      },
+      "current": {
+        "line": 41035,
+        "endLine": 41044,
+        "sha256": "0764d415e1a7cd078310c0d93673cb4cb41a866038a4cea077b36430acf7aef5"
+      },
+      "textIdentical": true
+    },
+    "retryCompacted": {
+      "baseline": {
+        "line": 36365,
+        "endLine": 36371,
+        "sha256": "8b06ccc3276aa85503bc9cab0596905995f7b1746ad5a743d9168dab6e631286"
+      },
+      "current": {
+        "line": 41053,
+        "endLine": 41059,
+        "sha256": "8b06ccc3276aa85503bc9cab0596905995f7b1746ad5a743d9168dab6e631286"
+      },
+      "textIdentical": true
+    },
+    "withoutStaleThinking": {
+      "baseline": {
+        "line": 36372,
+        "endLine": 36379,
+        "sha256": "728bc750458d4deb5716ccd3a13ed025807031898cd01d42ad4dcfdb322e4138"
+      },
+      "current": {
+        "line": 41060,
+        "endLine": 41067,
+        "sha256": "728bc750458d4deb5716ccd3a13ed025807031898cd01d42ad4dcfdb322e4138"
+      },
+      "textIdentical": true
+    },
+    "retryShrunk": {
+      "baseline": {
+        "line": 36380,
+        "endLine": 36416,
+        "sha256": "ddd42def20769f2c28518c86b537ef6542f477668ada5bbd776674edf9670859"
+      },
+      "current": {
+        "line": 41068,
+        "endLine": 41104,
+        "sha256": "57a5af797b4a37674ce4923caebf7561b8eaeabb73e2ae000122cd50718a8e11"
+      },
+      "textIdentical": false
+    },
+    "retryAsBystander": {
+      "baseline": {
+        "line": 36417,
+        "endLine": 36436,
+        "sha256": "1b9f240ca699cc42991a1995acaa94784a2ca028f7d7d87857d67f2125015b4e"
+      },
+      "current": {
+        "line": 41105,
+        "endLine": 41124,
+        "sha256": "aead95a8ebcfebacee2161e6355ae2c0cec143b728d410d00411019140ddcd42"
+      },
+      "textIdentical": false
+    },
+    "withContextRecovery": {
+      "baseline": {
+        "line": 36437,
+        "endLine": 36457,
+        "sha256": "964c3223c73689059d94bc56bc85f06364ebfd3ec7b4b3d67f9144e9229663d4"
+      },
+      "current": {
+        "line": 41148,
+        "endLine": 41183,
+        "sha256": "5ba9b789a1cc849f51779166114ca03f87d1f5d565fd87887684f435240d60f0"
+      },
+      "textIdentical": false
+    },
+    "isRenewalPendingMessage": {
+      "baseline": {
+        "line": 36476,
+        "endLine": 36478,
+        "sha256": "0e4cc199eb25081244563738c6fc197ba5e52e82a15489a850d55b929439e317"
+      },
+      "current": {
+        "line": 41217,
+        "endLine": 41219,
+        "sha256": "cc736ae92869e0cc546728002c37f9b95dee81499209539273f531c0899a7d5e"
+      },
+      "textIdentical": false
+    },
+    "buildCommandAuthHeaders": {
+      "baseline": {
+        "line": 36491,
+        "endLine": 36513,
+        "sha256": "b2616f3f364ce9188002ee547ede6a3237c945a0dac68578f4a4c08bd5d059c3"
+      },
+      "current": {
+        "line": 29617,
+        "endLine": 29640,
+        "sha256": "190d032d6a05e2455d3d66eccde95ff9a09fb79a0260071ffd54513044a7d74d"
+      },
+      "textIdentical": false
+    },
+    "isRetryableStatus": {
+      "baseline": {
+        "line": 36544,
+        "endLine": 36547,
+        "sha256": "03ad63e7a95106f678f4c4f94fc6587025902d137ebdb3370995e668579f2ced"
+      },
+      "current": {
+        "line": 41253,
+        "endLine": 41256,
+        "sha256": "03ad63e7a95106f678f4c4f94fc6587025902d137ebdb3370995e668579f2ced"
+      },
+      "textIdentical": true
+    },
+    "createNodeTransport": {
+      "baseline": {
+        "line": 36558,
+        "endLine": 36654,
+        "sha256": "695e756e553d4d9bb1cced1752e0b1eabd06de8fe3f2662b8b6ecd04176da161"
+      },
+      "current": {
+        "line": 41267,
+        "endLine": 41373,
+        "sha256": "90570686745b01f7a0d48e2f12da08f3e23b4effd2f727f0736b9a541a46b519"
+      },
+      "textIdentical": false
+    },
+    "buildCommandApiHeaders": {
+      "baseline": {
+        "line": 36694,
+        "endLine": 36718,
+        "sha256": "17ad283e2f4390b8852fd7270241fad5136a340a2708b2d6f18b0522b52af993"
+      },
+      "current": {
+        "line": 41414,
+        "endLine": 41442,
+        "sha256": "17a6ddb67fb345d89b4fee1a4d529e800fd2776cc24facd33a93b389376ec558"
+      },
+      "textIdentical": false
+    },
+    "transportErrorToApiError": {
+      "baseline": {
+        "line": 36719,
+        "endLine": 36729,
+        "sha256": "4eac52409df0d454947cda24fc90f3afd4cecd0dca11a4fefc7699dee5cd9908"
+      },
+      "current": {
+        "line": 41443,
+        "endLine": 41453,
+        "sha256": "c1c8fe8cd7f5c8df526decf4a155ebb948213046b9c36fcd8457f0e73ea8e7ad"
+      },
+      "textIdentical": false
+    },
+    "createCommandApiClient": {
+      "baseline": {
+        "line": 36737,
+        "endLine": 36803,
+        "sha256": "535e3d9d928fbd177e7e30fa1f8df2097c4bc8bc00c7e0ca5e16c1b03babe164"
+      },
+      "current": {
+        "line": 41461,
+        "endLine": 41527,
+        "sha256": "a992ba35a7ae33c7dc35a15383cdee71b293a11ce64dd5158519c239d92919b6"
+      },
+      "textIdentical": false
+    },
+    "parseSpendCapError": {
+      "baseline": {
+        "line": 36810,
+        "endLine": 36817,
+        "sha256": "2cddbc8097cd133b5e00546349fa59bad9375f9a341e982b516a8a3761ae17e1"
+      },
+      "current": {
+        "line": 41534,
+        "endLine": 41541,
+        "sha256": "e11065fec21c67fde031c4663abb8a24ed8d25fe72d31e25bd4f1cf35439b061"
+      },
+      "textIdentical": false
+    },
+    "parseUnavailableModel": {
+      "baseline": {
+        "line": 37086,
+        "endLine": 37097,
+        "sha256": "92b054ba73c61f04efda65d195d2a617d9112182110a0ffc6abf12719727bc5a"
+      },
+      "current": {
+        "line": 41887,
+        "endLine": 41898,
+        "sha256": "8e96fb04680de9e48bd3dc05f0572c1f540401cec4a908cb44bb723896a90aaf"
+      },
+      "textIdentical": false
+    },
+    "formatRunError": {
+      "baseline": {
+        "line": 37103,
+        "endLine": 37170,
+        "sha256": "4f655c3110f506f003a427b77ee43e67908e65493aeb4df52c5ce2e813be1a58"
+      },
+      "current": {
+        "line": 41904,
+        "endLine": 41980,
+        "sha256": "a7dc9a76a5cf6c9d0f0e95d169ffd86be710574be59036cbe162ade09a4c7dd2"
+      },
+      "textIdentical": false
+    },
+    "resolveSubagentEffort": {
+      "baseline": {
+        "line": 39460,
+        "endLine": 39465,
+        "sha256": "d6510c32f7179226b860421cad1c51017fe8064634c5548ed53f3d1cf35763b5"
+      },
+      "current": {
+        "line": 31014,
+        "endLine": 31019,
+        "sha256": "d6510c32f7179226b860421cad1c51017fe8064634c5548ed53f3d1cf35763b5"
+      },
+      "textIdentical": true
+    },
+    "compressWithLadder": {
+      "baseline": {
+        "line": 41355,
+        "endLine": 41367,
+        "sha256": "3c543be3ae7e6215128a0e585832557f70005f0b550fa25615d31f88a0bf3970"
+      },
+      "current": {
+        "line": 44549,
+        "endLine": 44561,
+        "sha256": "54e480c71f3703b7d15e5599b5b7bfb0f2ebeea84d913b316273837fd608e379"
+      },
+      "textIdentical": false
+    },
+    "coordinateNote": {
+      "baseline": {
+        "line": 41368,
+        "endLine": 41379,
+        "sha256": "8fbe879670e9b1ddecffa2c3ac1c20e1eeaec374e08e2ab07ee6e0f961025472"
+      },
+      "current": {
+        "line": 44562,
+        "endLine": 44573,
+        "sha256": "8fbe879670e9b1ddecffa2c3ac1c20e1eeaec374e08e2ab07ee6e0f961025472"
+      },
+      "textIdentical": true
+    },
+    "omittedNote": {
+      "baseline": {
+        "line": 41380,
+        "endLine": 41386,
+        "sha256": "66ad9a959686b7253b61a40b8d985d36c9e30abde9300a187810baafa7428210"
+      },
+      "current": {
+        "line": 44574,
+        "endLine": 44580,
+        "sha256": "a1181137c686969e7810d19695b2438f7a311af103ae8fef8d2d41bec86eee78"
+      },
+      "textIdentical": false
+    },
+    "compressImageBlock": {
+      "baseline": {
+        "line": 41387,
+        "endLine": 41405,
+        "sha256": "d635992364c36e2cfe8403ab38487bd3314d30a76fdd5a16641b0b52b111f39a"
+      },
+      "current": {
+        "line": 44581,
+        "endLine": 44599,
+        "sha256": "f49f4740b5d9d88e3c1952d2bcc9fe8e748b4e7172aad215c49851d587728741"
+      },
+      "textIdentical": false
+    },
+    "compressToolResultImages": {
+      "baseline": {
+        "line": 41406,
+        "endLine": 41415,
+        "sha256": "ac244ea658df3b07c1ce484b39bc091c6672c4b7dd533aba5fe5dd3da1eb147d"
+      },
+      "current": {
+        "line": 44600,
+        "endLine": 44609,
+        "sha256": "ac244ea658df3b07c1ce484b39bc091c6672c4b7dd533aba5fe5dd3da1eb147d"
+      },
+      "textIdentical": true
+    },
+    "compressToolRunResultImages": {
+      "baseline": {
+        "line": 41416,
+        "endLine": 41424,
+        "sha256": "eef2fe057badf121a1c19b44a405c101e88a29b294e61cd5d5eaa37eb6583158"
+      },
+      "current": {
+        "line": 44610,
+        "endLine": 44618,
+        "sha256": "eef2fe057badf121a1c19b44a405c101e88a29b294e61cd5d5eaa37eb6583158"
+      },
+      "textIdentical": true
+    },
+    "responsesProviderOptions": {
+      "baseline": {
+        "line": 45071,
+        "endLine": 45079,
+        "sha256": "389d5cefb0c7f3b5fa6c79b1e2c7c5ebfb4743a0711ced7fedd92e37b75a1d64"
+      },
+      "current": {
+        "line": 49517,
+        "endLine": 49525,
+        "sha256": "389d5cefb0c7f3b5fa6c79b1e2c7c5ebfb4743a0711ced7fedd92e37b75a1d64"
+      },
+      "textIdentical": true
+    },
+    "sessionRoutingHeaders": {
+      "baseline": {
+        "line": 45107,
+        "endLine": 45113,
+        "sha256": "328076d88454ea6f6a1c2d3fe03d0e889a57b32b6e5a7a8bab5c265fc49588dc"
+      },
+      "current": {
+        "line": 49553,
+        "endLine": 49561,
+        "sha256": "c001b2b783856d21f3afe37f4c6186ee61a6fa7b5c9ff9135f7040b20148cf48"
+      },
+      "textIdentical": false
+    },
+    "coerceToolInput": {
+      "baseline": {
+        "line": 45502,
+        "endLine": 45536,
+        "sha256": "c02fd5b17dad08056303f6966ee4c63ffa7abfafe1b389fca087c25b7446dc1f"
+      },
+      "current": {
+        "line": 46176,
+        "endLine": 46210,
+        "sha256": "6b9c8081b50939df111d08f76d1f0220eb7e79e2e71054e43637df09e80b8b1e"
+      },
+      "textIdentical": false
+    },
+    "toWireTools": {
+      "baseline": {
+        "line": 45537,
+        "endLine": 45543,
+        "sha256": "de73d50b44a23d80221e2b7fe032eeb74dd71d3a027e379d1bccabbfb773332e"
+      },
+      "current": {
+        "line": 46211,
+        "endLine": 46217,
+        "sha256": "de73d50b44a23d80221e2b7fe032eeb74dd71d3a027e379d1bccabbfb773332e"
+      },
+      "textIdentical": true
+    },
+    "toWireMessages": {
+      "baseline": {
+        "line": 45556,
+        "endLine": 45603,
+        "sha256": "536cb452b30293c3fbc510b49ae219499d2897ebce65c04e62452ffc6165bc52"
+      },
+      "current": {
+        "line": 46230,
+        "endLine": 46277,
+        "sha256": "536cb452b30293c3fbc510b49ae219499d2897ebce65c04e62452ffc6165bc52"
+      },
+      "textIdentical": true
+    },
+    "toWireSystem": {
+      "baseline": {
+        "line": 45604,
+        "endLine": 45611,
+        "sha256": "8a6a92dfe765aba44071c3fc6c3d3b852f0cb0b04cc2d9e6284998ea92be78b1"
+      },
+      "current": {
+        "line": 46278,
+        "endLine": 46285,
+        "sha256": "8a6a92dfe765aba44071c3fc6c3d3b852f0cb0b04cc2d9e6284998ea92be78b1"
+      },
+      "textIdentical": true
+    },
+    "readCacheWriteTokens1h": {
+      "baseline": {
+        "line": 45612,
+        "endLine": 45622,
+        "sha256": "0f9c74204d17a5c9a5954a1f57ca983051a5650509ae7fd1c2e1dfe5dcc4efb4"
+      },
+      "current": {
+        "line": 46286,
+        "endLine": 46296,
+        "sha256": "0f9c74204d17a5c9a5954a1f57ca983051a5650509ae7fd1c2e1dfe5dcc4efb4"
+      },
+      "textIdentical": true
+    },
+    "readCapturedCacheWriteTokens": {
+      "baseline": {
+        "line": 45623,
+        "endLine": 45626,
+        "sha256": "a2b0940c6dcaeef31ef5fedbb298e930a202f61fb1c2e3fb08c204fc4378c535"
+      },
+      "current": {
+        "line": 46297,
+        "endLine": 46300,
+        "sha256": "a2b0940c6dcaeef31ef5fedbb298e930a202f61fb1c2e3fb08c204fc4378c535"
+      },
+      "textIdentical": true
+    },
+    "readStreamErrorEvent": {
+      "baseline": {
+        "line": 45640,
+        "endLine": 45651,
+        "sha256": "7ac1b1abc1d838b61bf2e6280e8a6feedd12c12e9220ba525f8d7efc482aab0d"
+      },
+      "current": {
+        "line": 46314,
+        "endLine": 46325,
+        "sha256": "7ac1b1abc1d838b61bf2e6280e8a6feedd12c12e9220ba525f8d7efc482aab0d"
+      },
+      "textIdentical": true
+    },
+    "hasTerminalMarker": {
+      "baseline": {
+        "line": 45652,
+        "endLine": 45655,
+        "sha256": "4174ee6ebc73d44e95a76c7f9782987014c73aa26bfcae493e8c8914ccae7883"
+      },
+      "current": {
+        "line": 46326,
+        "endLine": 46329,
+        "sha256": "b36f432eb279f28bd228070613a9081bb482a4b88df35cb170d176186b45294d"
+      },
+      "textIdentical": false
+    },
+    "isStreamErrorRetryable": {
+      "baseline": {
+        "line": 45656,
+        "endLine": 45663,
+        "sha256": "69021201c733f8c10e8f8f36c63dc4f79f3223b26b15d40108925ec3ac395a3c"
+      },
+      "current": {
+        "line": 46330,
+        "endLine": 46337,
+        "sha256": "69021201c733f8c10e8f8f36c63dc4f79f3223b26b15d40108925ec3ac395a3c"
+      },
+      "textIdentical": true
+    },
+    "toWirePermissionMode": {
+      "baseline": {
+        "line": 45664,
+        "endLine": 45670,
+        "sha256": "6a7f002b84bea463b2ed7f6cfd190bf74a4ef4ba52b3f7f03a8319e14cdde361"
+      },
+      "current": {
+        "line": 46338,
+        "endLine": 46344,
+        "sha256": "6a7f002b84bea463b2ed7f6cfd190bf74a4ef4ba52b3f7f03a8319e14cdde361"
+      },
+      "textIdentical": true
+    },
+    "toWireThreadId": {
+      "baseline": {
+        "line": 45671,
+        "endLine": 45673,
+        "sha256": "49ce3227edd750f1edcff7842336a3d4f4465201f5afaee900a57ff8a7f3d5dc"
+      },
+      "current": {
+        "line": 46345,
+        "endLine": 46347,
+        "sha256": "9411b72a4b176d17dd03135141ea7f1e9cdd290ce09c3dfcaa2de03d3ecaa01a"
+      },
+      "textIdentical": false
+    },
+    "normalizeStopReason": {
+      "baseline": {
+        "line": 45674,
+        "endLine": 45682,
+        "sha256": "be06b1eda40aed5bca3d73c8f5a6985c9448de1f393714b5fa9a94e740576975"
+      },
+      "current": {
+        "line": 46348,
+        "endLine": 46356,
+        "sha256": "be06b1eda40aed5bca3d73c8f5a6985c9448de1f393714b5fa9a94e740576975"
+      },
+      "textIdentical": true
+    },
+    "consumedStopReason": {
+      "baseline": {
+        "line": 45683,
+        "endLine": 45692,
+        "sha256": "2fbb58d3d0da140fc911df8dd28ca3e11d2e7ebddd7465287e714468be285ec8"
+      },
+      "current": {
+        "line": 46357,
+        "endLine": 46366,
+        "sha256": "2fbb58d3d0da140fc911df8dd28ca3e11d2e7ebddd7465287e714468be285ec8"
+      },
+      "textIdentical": true
+    },
+    "formatServerToolOutput": {
+      "baseline": {
+        "line": 45693,
+        "endLine": 45700,
+        "sha256": "50ec723bce6d7e9313522c3bcf758a3bf7551a33b688b80d1a992759aa26b4a5"
+      },
+      "current": {
+        "line": 46367,
+        "endLine": 46374,
+        "sha256": "50ec723bce6d7e9313522c3bcf758a3bf7551a33b688b80d1a992759aa26b4a5"
+      },
+      "textIdentical": true
+    },
+    "guardStreamFailures": {
+      "baseline": {
+        "line": 45701,
+        "endLine": 45715,
+        "sha256": "ade54378e69bb5ae59b36cf6bc5456203824476760ca3fc3f9b6e104eccdddbc"
+      },
+      "current": {
+        "line": 46375,
+        "endLine": 46389,
+        "sha256": "ade54378e69bb5ae59b36cf6bc5456203824476760ca3fc3f9b6e104eccdddbc"
+      },
+      "textIdentical": true
+    },
+    "readLines": {
+      "baseline": {
+        "line": 45716,
+        "endLine": 45729,
+        "sha256": "8894d0feedf40a37c49381c7d4cbe68ccb34e0681457792a592a98e10ffaa846"
+      },
+      "current": {
+        "line": 46390,
+        "endLine": 46403,
+        "sha256": "8894d0feedf40a37c49381c7d4cbe68ccb34e0681457792a592a98e10ffaa846"
+      },
+      "textIdentical": true
+    },
+    "consumeStream": {
+      "baseline": {
+        "line": 45730,
+        "endLine": 45878,
+        "sha256": "a40f072aa5d6155aa6278b3aa60603af1e5d372e2fc43ecb3ff5c890e1f66457"
+      },
+      "current": {
+        "line": 46404,
+        "endLine": 46556,
+        "sha256": "85263f619c459d07654cb913bf1cf461a6cc3eb3d6b92f449a5da3165d90dd12"
+      },
+      "textIdentical": false
+    },
+    "createModelClient": {
+      "baseline": {
+        "line": 45915,
+        "endLine": 46023,
+        "sha256": "db3d1824b6f54c4175de631b35cab037808493b422c1cc2412693edabf030cd6"
+      },
+      "current": {
+        "line": 46593,
+        "endLine": 46706,
+        "sha256": "22d25cf91b5dcca41ab5396d01430a42beba4735644c14638847b60b4d5c965c"
+      },
+      "textIdentical": false
+    },
+    "reasoningProviderOptions": {
+      "baseline": {
+        "line": 46024,
+        "endLine": 46031,
+        "sha256": "ab481f21eab0a9aaf4f3c39977c1e5ca4e061ae5920d1703974cd3ba0a79cd87"
+      },
+      "current": {
+        "line": 49844,
+        "endLine": 49851,
+        "sha256": "ab481f21eab0a9aaf4f3c39977c1e5ca4e061ae5920d1703974cd3ba0a79cd87"
+      },
+      "textIdentical": true
+    },
+    "readReasoningMetadata": {
+      "baseline": {
+        "line": 46190,
+        "endLine": 46201,
+        "sha256": "208b8b9cb565b3bfa9a5dcd12edfeccb0f9f99612619184c1ecfd590f65b3ab1"
+      },
+      "current": {
+        "line": 50010,
+        "endLine": 50021,
+        "sha256": "208b8b9cb565b3bfa9a5dcd12edfeccb0f9f99612619184c1ecfd590f65b3ab1"
+      },
+      "textIdentical": true
+    },
+    "buildMachineFingerprint": {
+      "baseline": {
+        "line": 53624,
+        "endLine": 53658,
+        "sha256": "4239bb33d978ac0058ac0b6ae89142b3cb92140e739445815ad70e132f6e6c88"
+      },
+      "current": {
+        "line": 58101,
+        "endLine": 58135,
+        "sha256": "ff0cd9466f1331f02aa10ea16fe1e19140d937b96c999a6d1e333226bddddcbb"
+      },
+      "textIdentical": false
+    },
+    "parseSystemOneQuery": {
+      "baseline": {
+        "line": 61980,
+        "endLine": 61999,
+        "sha256": "49f7688416008714ad269a0b56679b52bcd65f409b75f77ee5eff5e31447416a"
+      },
+      "current": {
+        "line": 67930,
+        "endLine": 67949,
+        "sha256": "506177e771b9bd336023615b9c868a74423b0913bb2b81706c060d2835086bf1"
+      },
+      "textIdentical": false
+    },
+    "runSystemOne": {
+      "baseline": {
+        "line": 62000,
+        "endLine": 62019,
+        "sha256": "e0537c569ca83d880ef30949ac9da46c7bbecf5f63949556583a2d35475d9a8f"
+      },
+      "current": {
+        "line": 67950,
+        "endLine": 67969,
+        "sha256": "6e05e97ee499a1e55d68976290636d809f0041db68b6783e5ac414bf6a7c5c1a"
+      },
+      "textIdentical": false
+    },
+    "resolveCommandAuthHeaders": {
+      "baseline": {
+        "line": 63747,
+        "endLine": 63779,
+        "sha256": "f78001bdbe7088923332d9391ae0d54331ff9513c0d93b5b07fe4caabead312d"
+      },
+      "current": {
+        "line": 69775,
+        "endLine": 69812,
+        "sha256": "78556bb3a6fcf11e4e472bbe300bff6ec7b0d14591b9c81b0ef887029bcefbca"
+      },
+      "textIdentical": false
+    },
+    "parseNotices": {
+      "baseline": {
+        "line": 114083,
+        "endLine": 114090,
+        "sha256": "f56e2ab5f523afc1681b037eb23f9e734a9fa8f2c339afef456749222187989a"
+      },
+      "current": {
+        "line": 136898,
+        "endLine": 136905,
+        "sha256": "47e0b4dd3244a1e8473eef4838846308df8be4fdbd867ce8fa455731ba7b12a4"
+      },
+      "textIdentical": false
+    },
+    "refreshNotices": {
+      "baseline": {
+        "line": 114380,
+        "endLine": 114411,
+        "sha256": "17e9f580afbecfb5495c2614613107113766676489c213a129635a00bf28ac38"
+      },
+      "current": {
+        "line": 137195,
+        "endLine": 137226,
+        "sha256": "c556fc506c8dc49ea5cab08f3f4ba7e18ee40418f242640ad44c80d4955b23ae"
+      },
+      "textIdentical": false
+    },
+    "trackCliSessionExistsEvent": {
+      "baseline": {
+        "line": 150074,
+        "endLine": 150094,
+        "sha256": "5c4aaf8008148130aafb1fe6b80c3e40b42b34d80dfa1e75c34c9a61b927bf9b"
+      },
+      "current": {
+        "line": 177906,
+        "endLine": 177926,
+        "sha256": "5d0c96a5474dade64f8a3ca122f196f339f42891a1336bb7a517d65f49b0d213"
+      },
+      "textIdentical": false
+    },
+    "parseMoatPercentOff": {
+      "baseline": null,
+      "current": {
+        "line": 4332,
+        "endLine": 4335,
+        "sha256": "d90d9a9d656af98a8c4c45afdd49087c080d6eb70c23002da156579494724ad1"
+      },
+      "textIdentical": false
+    },
+    "parseDiscount": {
+      "baseline": null,
+      "current": {
+        "line": 6757,
+        "endLine": 6765,
+        "sha256": "a0fe10cdc079f97abd2d882d30cdf0993f7a9e0e0c477cd9520c99d64d67fe76"
+      },
+      "textIdentical": false
+    },
+    "parseUsageMoat": {
+      "baseline": null,
+      "current": {
+        "line": 6772,
+        "endLine": 6785,
+        "sha256": "d339ff4a306bf1d7c6ee986ce0fb942d6efdd479fbf3545e7169685889782390"
+      },
+      "textIdentical": false
+    },
+    "getMoatPercentOff": {
+      "baseline": null,
+      "current": {
+        "line": 6786,
+        "endLine": 6791,
+        "sha256": "8fdf20bf89c1470baaae390de124363ae2999c32c5f3a0d22ed3391794fa7c65"
+      },
+      "textIdentical": false
+    },
+    "isMoatCreditsFirstOnCommandLaneSync": {
+      "baseline": null,
+      "current": {
+        "line": 8760,
+        "endLine": 8763,
+        "sha256": "a911aff5708bb442fe2162235af0694f0bfef369dd8a74958a41c653432a4192"
+      },
+      "textIdentical": false
+    },
+    "getCliSurfaceVersion": {
+      "baseline": null,
+      "current": {
+        "line": 29604,
+        "endLine": 29606,
+        "sha256": "8e6c81430baa2e70a6f2d7ef6470f38ca285f42ee4374534fe900d1f573e7598"
+      },
+      "textIdentical": false
+    },
+    "cliSurfaceHeaders": {
+      "baseline": null,
+      "current": {
+        "line": 29607,
+        "endLine": 29616,
+        "sha256": "f9ff717d1abec8dfcda504def1e77b86efa7f6daf9b74f92a81725ff10e77484"
+      },
+      "textIdentical": false
+    },
+    "isUnexplained400": {
+      "baseline": null,
+      "current": {
+        "line": 40966,
+        "endLine": 40973,
+        "sha256": "c61b32dfa46c2f66d0f0fd2f9601f6f4d124e0af9ff6cf3c05f9d507b81d8e0c"
+      },
+      "textIdentical": false
+    },
+    "isNearWindow": {
+      "baseline": null,
+      "current": {
+        "line": 40998,
+        "endLine": 41006,
+        "sha256": "091c83c4b0492762c1d3dba6c51bb939b9b8b4b9667755779e50666702e9f820"
+      },
+      "textIdentical": false
+    },
+    "withBilledSamples": {
+      "baseline": null,
+      "current": {
+        "line": 41007,
+        "endLine": 41031,
+        "sha256": "068e22deb83acc5dbaa0018f6ac47be831828c35c3d6fed523073f6875407b2f"
+      },
+      "textIdentical": false
+    },
+    "watchOutput": {
+      "baseline": null,
+      "current": {
+        "line": 41125,
+        "endLine": 41147,
+        "sha256": "f747e20b2c120ba383b62a808c9244fabc6b7fee42f0c79b59aba3b37f1e08c3"
+      },
+      "textIdentical": false
+    },
+    "parseUpgradeRequiredError": {
+      "baseline": null,
+      "current": {
+        "line": 41548,
+        "endLine": 41557,
+        "sha256": "317be519db0af6e7bb423d03d297bf9b5572aed2db11b8545200befe193c36ec"
+      },
+      "textIdentical": false
+    },
+    "sessionRoutingHeader": {
+      "baseline": null,
+      "current": {
+        "line": 49546,
+        "endLine": 49552,
+        "sha256": "20e7d024ca86fd0b839551e70518b82dd936fa827c6fc24b0ac3b2606f014840"
+      },
+      "textIdentical": false
+    },
+    "startRequiredUpdate": {
+      "baseline": null,
+      "current": {
+        "line": 61498,
+        "endLine": 61515,
+        "sha256": "d56bd61b52d87a6693621033d3a8aa97b5980065f220e51bddcc304e35724344"
+      },
+      "textIdentical": false
+    },
+    "moatCreditsFirstOnLane": {
+      "baseline": null,
+      "current": {
+        "line": 69813,
+        "endLine": 69818,
+        "sha256": "dcbddab74b91b40a7f994c291ab498dfb64752f441c58eb5c7a04b3d87048d9a"
+      },
+      "textIdentical": false
+    }
+  },
+  "bindingEvidence": [
+    {
+      "baselineName": "Dn",
+      "currentName": "Lo",
+      "baseline": {
+        "line": 74718,
+        "functionDepth": 1,
+        "value": {
+          "off": true,
+          "low": true,
+          "medium": true,
+          "high": true,
+          "xhigh": true,
+          "max": true
+        }
+      },
+      "current": {
+        "line": 85992,
+        "functionDepth": 1,
+        "value": {
+          "off": true,
+          "low": true,
+          "medium": true,
+          "high": true,
+          "xhigh": true,
+          "max": true
+        }
+      }
+    },
+    {
+      "baselineName": "Ik",
+      "currentName": "Zw",
+      "baseline": {
+        "line": 89990,
+        "functionDepth": 1,
+        "value": {
+          "OAUTH_TOKEN": "x-oauth-token",
+          "OAUTH_PROVIDER": "x-oauth-provider",
+          "PROJECT_SLUG": "x-project-slug",
+          "TASTE_LEARNING": "x-taste-learning",
+          "CLI_ENVIRONMENT": "x-cli-environment",
+          "CLI_VERSION": "x-command-code-version",
+          "CLI_SURFACE": "x-cli-surface",
+          "OSS_PRIMARY_PROVIDER": "x-oss-primary-provider",
+          "SESSION_ID": "x-session-id",
+          "CMD_ZDR": "x-cmd-zdr"
+        }
+      },
+      "current": {
+        "line": 96365,
+        "functionDepth": 1,
+        "value": {
+          "OAUTH_TOKEN": "x-oauth-token",
+          "OAUTH_PROVIDER": "x-oauth-provider",
+          "PROJECT_SLUG": "x-project-slug",
+          "TASTE_LEARNING": "x-taste-learning",
+          "CLI_ENVIRONMENT": "x-cli-environment",
+          "CLI_VERSION": "x-command-code-version",
+          "CLI_SURFACE": "x-cli-surface",
+          "CLI_SURFACE_VERSION": "x-cli-surface-version",
+          "OSS_PRIMARY_PROVIDER": "x-oss-primary-provider",
+          "SESSION_ID": "x-session-id",
+          "CMD_ZDR": "x-cmd-zdr",
+          "CMD_MOAT_CREDITS": "x-cmd-moat-credits"
+        }
+      }
+    },
+    {
+      "baselineName": "Ak",
+      "currentName": "eS",
+      "baseline": {
+        "line": 90002,
+        "functionDepth": 1,
+        "value": "cli"
+      },
+      "current": {
+        "line": 96379,
+        "functionDepth": 1,
+        "value": "cli"
+      }
+    },
+    {
+      "baselineName": "EE",
+      "currentName": "cM",
+      "baseline": {
+        "line": 91421,
+        "functionDepth": 1,
+        "value": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0
+        }
+      },
+      "current": {
+        "line": 98981,
+        "functionDepth": 1,
+        "value": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0
+        }
+      }
+    },
+    {
+      "baselineName": "TE",
+      "currentName": "lM",
+      "baseline": {
+        "line": 91420,
+        "functionDepth": 1,
+        "value": "x-cmd-zdr"
+      },
+      "current": {
+        "line": 98980,
+        "functionDepth": 1,
+        "value": "x-cmd-zdr"
+      }
+    },
+    {
+      "baselineName": "CE",
+      "currentName": "aM",
+      "baseline": {
+        "line": 91418,
+        "functionDepth": 1,
+        "value": 64000
+      },
+      "current": {
+        "line": 98978,
+        "functionDepth": 1,
+        "value": 64000
+      }
+    },
+    {
+      "baselineName": "bE",
+      "currentName": "iM",
+      "baseline": {
+        "line": 91417,
+        "functionDepth": 1,
+        "value": "/alpha/generate"
+      },
+      "current": {
+        "line": 98977,
+        "functionDepth": 1,
+        "value": {
+          "expression": "eo.GENERATE"
+        }
+      }
+    },
+    {
+      "baselineName": "ts",
+      "currentName": "Xn",
+      "baseline": {
+        "line": 78992,
+        "functionDepth": 1,
+        "value": 5
+      },
+      "current": {
+        "line": 85107,
+        "functionDepth": 1,
+        "value": 5
+      }
+    },
+    {
+      "baselineName": "ME",
+      "currentName": "dM",
+      "baseline": {
+        "line": 91431,
+        "functionDepth": 1,
+        "value": [
+          "premium_credits_exhausted",
+          "model_not_in_plan",
+          "insufficient credits"
+        ]
+      },
+      "current": {
+        "line": 98991,
+        "functionDepth": 1,
+        "value": [
+          "premium_credits_exhausted",
+          "model_not_in_plan",
+          "insufficient credits"
+        ]
+      }
+    },
+    {
+      "baselineName": "bk",
+      "currentName": "AT",
+      "baseline": {
+        "line": 89959,
+        "functionDepth": 1,
+        "value": {
+          "expression": "new Set([\"refusal\", \"content_filter\", \"content-filter\"])"
+        }
+      },
+      "current": {
+        "line": 98407,
+        "functionDepth": 1,
+        "value": {
+          "expression": "new Set([\"refusal\", \"content_filter\", \"content-filter\"])"
+        }
+      }
+    },
+    {
+      "baselineName": "NP",
+      "currentName": "$A",
+      "baseline": {
+        "line": 91915,
+        "functionDepth": 1,
+        "value": "command-code:device-fingerprint:v1"
+      },
+      "current": {
+        "line": 100299,
+        "functionDepth": 1,
+        "value": "command-code:device-fingerprint:v1"
+      }
+    },
+    {
+      "baselineName": "DP",
+      "currentName": "_A",
+      "baseline": {
+        "line": 91914,
+        "functionDepth": 1,
+        "value": 1
+      },
+      "current": {
+        "line": 100298,
+        "functionDepth": 1,
+        "value": 1
+      }
+    },
+    {
+      "baselineName": "AS",
+      "currentName": "io",
+      "baseline": {
+        "line": 89126,
+        "functionDepth": 1,
+        "value": {
+          "expression": "/request_too_large|over the \\d+ mb limit for one request|request body exceeds the \\d+ mb limit/"
+        }
+      },
+      "current": {
+        "line": 85199,
+        "functionDepth": 1,
+        "value": {
+          "expression": "/request_too_large|over the \\d+ mb limit for one request|request body exceeds the \\d+ mb limit/"
+        }
+      }
+    },
+    {
+      "baselineName": "Hr",
+      "currentName": "Un",
+      "baseline": {
+        "line": 78980,
+        "functionDepth": 1,
+        "value": 10
+      },
+      "current": {
+        "line": 85095,
+        "functionDepth": 1,
+        "value": 10
+      }
+    },
+    {
+      "baselineName": "qr",
+      "currentName": "Vn",
+      "baseline": {
+        "line": 78985,
+        "functionDepth": 1,
+        "value": 3
+      },
+      "current": {
+        "line": 85100,
+        "functionDepth": 1,
+        "value": 3
+      }
+    },
+    {
+      "baselineName": "zr",
+      "currentName": "Hn",
+      "baseline": {
+        "line": 78984,
+        "functionDepth": 1,
+        "value": 3
+      },
+      "current": {
+        "line": 85099,
+        "functionDepth": 1,
+        "value": 3
+      }
+    }
+  ],
+  "routeTable": {
+    "line": 85110,
+    "functionDepth": 1,
+    "value": {
+      "GENERATE": "/v1/generate",
+      "AGENT_GENERATE": "/v1/agent/generate",
+      "WHOAMI": "/v1/whoami",
+      "NAMESPACES": "/v1/namespaces",
+      "WEB_SEARCH": "/v1/web-search",
+      "WEB_FETCH": "/v1/web-fetch",
+      "FINGERPRINT_RECORD": "/v1/fingerprint/record",
+      "LIFECYCLE_EVENTS": "/v1/lifecycle-events",
+      "BILLING_CREDITS": "/v1/billing/credits",
+      "BILLING_SUBSCRIPTIONS": "/v1/billing/subscriptions",
+      "USAGE_SUMMARY": "/v1/usage/summary",
+      "SHARE_CREATE": "/v1/share/create",
+      "SHARE_DELETE": "/v1/share/delete",
+      "SHARE_APPEND": "/v1/share/append",
+      "ARTIFACTS": "/v1/artifacts",
+      "WRAPPED": "/v1/wrapped",
+      "WRAPPED_PUBLIC": "/v1/wrapped/public",
+      "SANDBOX_START": "/v1/sandbox/start",
+      "SANDBOX_SESSIONS": "/v1/sandbox/sessions",
+      "SANDBOX_STATUS": "/v1/sandbox/status",
+      "SANDBOX_STOP": "/v1/sandbox/stop",
+      "SANDBOX_CONTINUE": "/v1/sandbox/continue",
+      "SANDBOX_STREAM": "/v1/sandbox/stream",
+      "SANDBOX_HISTORY": "/v1/sandbox/history",
+      "SANDBOX_INPUT": "/v1/sandbox/input",
+      "SANDBOX_TRANSCRIPT": "/v1/sandbox/transcript",
+      "TASTE_PACKAGES_LIST": "/v1/taste/packages",
+      "TASTE_PACKAGES_UPLOAD": "/v1/taste/packages/:namespace",
+      "TASTE_PACKAGES_DOWNLOAD": "/v1/taste/packages/:namespace/:packageName/download"
+    }
+  },
+  "additionalBindings": {
+    "jT": {
+      "line": 98462,
+      "functionDepth": 1,
+      "value": "upgrade_required"
+    },
+    "cr": {
+      "line": 86240,
+      "functionDepth": 1,
+      "value": "x-cmd-span-receipt"
+    },
+    "Si": {
+      "line": 86944,
+      "functionDepth": 1,
+      "value": "/provider/v1/models?view=client"
+    },
+    "JD": {
+      "line": 102268,
+      "functionDepth": 1,
+      "value": "/provider/v1/systemone"
+    },
+    "$P": {
+      "line": 99622,
+      "functionDepth": 1,
+      "value": {
+        "expression": "new Map([\n          [\"opencode.ai\", \"x-opencode-session\"],\n          [\"api.commandcode.ai\", \"commandcode-session-id\"],\n        ])"
+      }
+    }
+  },
+  "jevSchema": {
+    "identifierRenames": {
+      "Ee": "R",
+      "CR": "YD",
+      "TR": "JD",
+      "ER": "QD",
+      "MR": "XD",
+      "PR": "ZD",
+      "xR": "eN",
+      "IR": "tN",
+      "AR": "nN",
+      "RR": "oN",
+      "OR": "rN",
+      "LR": "sN",
+      "DR": "iN",
+      "NR": "aN",
+      "FR": "lN"
+    },
+    "baselineZodImport": {
+      "source": "zod",
+      "imported": "z",
+      "line": 83
+    },
+    "currentZodImport": {
+      "source": "zod",
+      "imported": "z",
+      "line": 34
+    },
+    "bindings": [
+      {
+        "baselineBinding": "CR",
+        "currentBinding": "YD",
+        "baselineLine": 93682,
+        "currentLine": 102267,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "TR",
+        "currentBinding": "JD",
+        "baselineLine": 93683,
+        "currentLine": 102268,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "ER",
+        "currentBinding": "QD",
+        "baselineLine": 93684,
+        "currentLine": 102269,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "MR",
+        "currentBinding": "XD",
+        "baselineLine": 93691,
+        "currentLine": 102276,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "PR",
+        "currentBinding": "ZD",
+        "baselineLine": 93701,
+        "currentLine": 102286,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "xR",
+        "currentBinding": "eN",
+        "baselineLine": 93707,
+        "currentLine": 102292,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "IR",
+        "currentBinding": "tN",
+        "baselineLine": 93714,
+        "currentLine": 102299,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "AR",
+        "currentBinding": "nN",
+        "baselineLine": 93719,
+        "currentLine": 102304,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "RR",
+        "currentBinding": "oN",
+        "baselineLine": 93724,
+        "currentLine": 102309,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "OR",
+        "currentBinding": "rN",
+        "baselineLine": 93725,
+        "currentLine": 102310,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "LR",
+        "currentBinding": "sN",
+        "baselineLine": 93738,
+        "currentLine": 102323,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "DR",
+        "currentBinding": "iN",
+        "baselineLine": 93741,
+        "currentLine": 102326,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "NR",
+        "currentBinding": "aN",
+        "baselineLine": 93742,
+        "currentLine": 102327,
+        "astEqualAfterExplicitRenames": true
+      },
+      {
+        "baselineBinding": "FR",
+        "currentBinding": "lN",
+        "baselineLine": 93758,
+        "currentLine": 102343,
+        "astEqualAfterExplicitRenames": true
+      }
+    ],
+    "questions": {
+      "min": 1,
+      "max": 100
+    },
+    "choiceOptionLimitInUpstreamSchema": null
+  },
+  "routes": {
+    "baseline": [
+      {
+        "line": 78599,
+        "value": "/provider/v1/models?view=client"
+      },
+      {
+        "line": 78747,
+        "value": "https://api.axiom.co/v1/traces"
+      },
+      {
+        "line": 78751,
+        "value": "https://ingestion.claicode.com/v1/inference-events"
+      },
+      {
+        "line": 78956,
+        "value": "/alpha/whoami"
+      },
+      {
+        "line": 78957,
+        "value": "/alpha/billing/credits"
+      },
+      {
+        "line": 78958,
+        "value": "/alpha/billing/subscriptions"
+      },
+      {
+        "line": 78959,
+        "value": "/alpha/usage/summary"
+      },
+      {
+        "line": 79094,
+        "value": "/alpha/whoami"
+      },
+      {
+        "line": 79095,
+        "value": "/alpha/billing/subscriptions"
+      },
+      {
+        "line": 79096,
+        "value": "/alpha/billing/credits"
+      },
+      {
+        "line": 79884,
+        "value": "/alpha/whoami"
+      },
+      {
+        "line": 82191,
+        "value": "/alpha/artifacts"
+      },
+      {
+        "line": 82253,
+        "value": "/alpha/web-search"
+      },
+      {
+        "line": 82254,
+        "value": "/alpha/web-fetch"
+      },
+      {
+        "line": 90515,
+        "value": "/alpha/agent/generate"
+      },
+      {
+        "line": 91417,
+        "value": "/alpha/generate"
+      },
+      {
+        "line": 91530,
+        "value": "/alpha/share/append"
+      },
+      {
+        "line": 91531,
+        "value": "/alpha/share/create"
+      },
+      {
+        "line": 91532,
+        "value": "/alpha/share/delete"
+      },
+      {
+        "line": 91930,
+        "value": "/alpha/fingerprint/record"
+      },
+      {
+        "line": 92948,
+        "value": "/alpha/lifecycle-events"
+      },
+      {
+        "line": 93683,
+        "value": "/provider/v1/systemone"
+      },
+      {
+        "line": 94047,
+        "value": "/alpha/namespaces"
+      },
+      {
+        "line": 94350,
+        "value": "/alpha/sandbox/start"
+      },
+      {
+        "line": 94351,
+        "value": "/alpha/sandbox/sessions"
+      },
+      {
+        "line": 94352,
+        "value": "/alpha/sandbox/status"
+      },
+      {
+        "line": 94353,
+        "value": "/alpha/sandbox/stop"
+      },
+      {
+        "line": 94354,
+        "value": "/alpha/sandbox/continue"
+      },
+      {
+        "line": 94355,
+        "value": "/alpha/sandbox/stream"
+      },
+      {
+        "line": 94356,
+        "value": "/alpha/sandbox/history"
+      },
+      {
+        "line": 94357,
+        "value": "/alpha/sandbox/input"
+      },
+      {
+        "line": 94358,
+        "value": "/alpha/sandbox/transcript"
+      },
+      {
+        "line": 104623,
+        "value": "/v1/messages · endpoints speaking the Claude Messages API"
+      },
+      {
+        "line": 106640,
+        "value": "/v1/messages · 使用 Claude Messages API 的端点"
+      },
+      {
+        "line": 114149,
+        "value": "/.commandcode/cache/notices/v1/notices-"
+      },
+      {
+        "line": 114388,
+        "value": "/provider/v1/notices"
+      },
+      {
+        "line": 128509,
+        "value": "https://api.deepinfra.com/v1/openai"
+      },
+      {
+        "line": 129324,
+        "value": "/v1/messages · endpoints speaking the Claude Messages API"
+      }
+    ],
+    "current": [
+      {
+        "line": 85111,
+        "value": "/v1/generate"
+      },
+      {
+        "line": 85112,
+        "value": "/v1/agent/generate"
+      },
+      {
+        "line": 85113,
+        "value": "/v1/whoami"
+      },
+      {
+        "line": 85114,
+        "value": "/v1/namespaces"
+      },
+      {
+        "line": 85115,
+        "value": "/v1/web-search"
+      },
+      {
+        "line": 85116,
+        "value": "/v1/web-fetch"
+      },
+      {
+        "line": 85117,
+        "value": "/v1/fingerprint/record"
+      },
+      {
+        "line": 85118,
+        "value": "/v1/lifecycle-events"
+      },
+      {
+        "line": 85119,
+        "value": "/v1/billing/credits"
+      },
+      {
+        "line": 85120,
+        "value": "/v1/billing/subscriptions"
+      },
+      {
+        "line": 85121,
+        "value": "/v1/usage/summary"
+      },
+      {
+        "line": 85122,
+        "value": "/v1/share/create"
+      },
+      {
+        "line": 85123,
+        "value": "/v1/share/delete"
+      },
+      {
+        "line": 85124,
+        "value": "/v1/share/append"
+      },
+      {
+        "line": 85125,
+        "value": "/v1/artifacts"
+      },
+      {
+        "line": 85126,
+        "value": "/v1/wrapped"
+      },
+      {
+        "line": 85127,
+        "value": "/v1/wrapped/public"
+      },
+      {
+        "line": 85128,
+        "value": "/v1/sandbox/start"
+      },
+      {
+        "line": 85129,
+        "value": "/v1/sandbox/sessions"
+      },
+      {
+        "line": 85130,
+        "value": "/v1/sandbox/status"
+      },
+      {
+        "line": 85131,
+        "value": "/v1/sandbox/stop"
+      },
+      {
+        "line": 85132,
+        "value": "/v1/sandbox/continue"
+      },
+      {
+        "line": 85133,
+        "value": "/v1/sandbox/stream"
+      },
+      {
+        "line": 85134,
+        "value": "/v1/sandbox/history"
+      },
+      {
+        "line": 85135,
+        "value": "/v1/sandbox/input"
+      },
+      {
+        "line": 85136,
+        "value": "/v1/sandbox/transcript"
+      },
+      {
+        "line": 85137,
+        "value": "/v1/taste/packages"
+      },
+      {
+        "line": 85138,
+        "value": "/v1/taste/packages/:namespace"
+      },
+      {
+        "line": 85140,
+        "value": "/v1/taste/packages/:namespace/:packageName/download"
+      },
+      {
+        "line": 86239,
+        "value": "/v1/telemetry/traces"
+      },
+      {
+        "line": 86944,
+        "value": "/provider/v1/models?view=client"
+      },
+      {
+        "line": 102268,
+        "value": "/provider/v1/systemone"
+      },
+      {
+        "line": 112755,
+        "value": "/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf"
+      },
+      {
+        "line": 112760,
+        "value": "/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf"
+      },
+      {
+        "line": 112765,
+        "value": "/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAopxhTg.ttf"
+      },
+      {
+        "line": 112770,
+        "value": "/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwARZthTg.ttf"
+      },
+      {
+        "line": 112775,
+        "value": "/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf"
+      },
+      {
+        "line": 112780,
+        "value": "/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w-.ttf"
+      },
+      {
+        "line": 112785,
+        "value": "/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUUsj.ttf"
+      },
+      {
+        "line": 112790,
+        "value": "/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVksj.ttf"
+      },
+      {
+        "line": 112795,
+        "value": "/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDQ.ttf"
+      },
+      {
+        "line": 112800,
+        "value": "/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKeiukDQ.ttf"
+      },
+      {
+        "line": 112805,
+        "value": "/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.ttf"
+      },
+      {
+        "line": 112810,
+        "value": "/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787z5vCJG.ttf"
+      },
+      {
+        "line": 112815,
+        "value": "/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPQ.ttf"
+      },
+      {
+        "line": 112820,
+        "value": "/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8L6tjPQ.ttf"
+      },
+      {
+        "line": 112825,
+        "value": "/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf"
+      },
+      {
+        "line": 126213,
+        "value": "/v1/messages · endpoints speaking the Claude Messages API"
+      },
+      {
+        "line": 128467,
+        "value": "/v1/messages · 使用 Claude Messages API 的端点"
+      },
+      {
+        "line": 136964,
+        "value": "/.commandcode/cache/notices/v1/notices-"
+      },
+      {
+        "line": 137203,
+        "value": "/provider/v1/notices"
+      },
+      {
+        "line": 153537,
+        "value": "https://api.deepinfra.com/v1/openai"
+      },
+      {
+        "line": 154342,
+        "value": "/v1/messages · endpoints speaking the Claude Messages API"
+      },
+      {
+        "line": 175120,
+        "value": "/v1/ads"
+      }
+    ]
+  },
+  "clientCatalog": {
+    "baseline": {
+      "count": 120,
+      "line": 74803,
+      "catalogVersion": "6ff9af821e9bece9e58a8c033bc9c592859a0397d4595dbcf869ddbf9048a32d",
+      "roles": {
+        "default": "deepseek/deepseek-v4.1-flash",
+        "features": {
+          "branchSummarization": "deepseek/deepseek-v4-pro",
+          "compaction": "deepseek/deepseek-v4.1-flash",
+          "tasteOnboarding": "deepseek/deepseek-v4-flash",
+          "titleGeneration": "deepseek/deepseek-v4.1-flash",
+          "toolDescription": "deepseek/deepseek-v4.1-flash",
+          "vision": "deepseek/deepseek-v4.1-flash"
+        },
+        "zdrFeatures": {
+          "vision": "deepseek/deepseek-v4.1-flash"
+        }
+      }
+    },
+    "current": {
+      "count": 142,
+      "line": 80819,
+      "catalogVersion": "b8cc64b6a9d1bf3f146489aec3ca62af90dd04e7e6495ab4bf42dd11b794d2d0",
+      "roles": {
+        "default": "deepseek/deepseek-v4.1-flash",
+        "features": {
+          "branchSummarization": "deepseek/deepseek-v4.1-flash",
+          "compaction": "deepseek/deepseek-v4.1-flash",
+          "tasteOnboarding": "deepseek/deepseek-v4.1-flash",
+          "titleGeneration": "deepseek/deepseek-v4.1-flash",
+          "toolDescription": "deepseek/deepseek-v4.1-flash",
+          "vision": "deepseek/deepseek-v4.1-flash"
+        },
+        "zdrFeatures": {
+          "vision": "deepseek/deepseek-v4.1-flash"
+        }
+      },
+      "schemaVersion": 1,
+      "refreshAfterSeconds": 900
+    },
+    "added": [
+      {
+        "aliases": [],
+        "behaviorProfile": "anthropic-prefix-bound-v1",
+        "category": "opensource",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "best combo of speed & intelligence (recommended)",
+          "group": "Anthropic",
+          "label": "Claude Sonnet 5.6",
+          "notice": null,
+          "order": 85
+        },
+        "id": "claude-sonnet-5-6",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-goat",
+        "name": "Claude Sonnet 5.6",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.1,
+          "cacheWrite1hCost": 4,
+          "cacheWriteCost": 2.5,
+          "inputCost": 2,
+          "outputCost": 10
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "anthropic-prefix-bound-v1",
+        "category": "premium",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "most intelligent Opus for agents and coding",
+          "group": "Anthropic",
+          "label": "Claude Opus 5.6",
+          "notice": null,
+          "order": 92
+        },
+        "id": "claude-opus-5-6",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-provider",
+        "name": "Claude Opus 5.6",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.2,
+          "cacheWrite1hCost": 8,
+          "cacheWriteCost": 5,
+          "inputCost": 4,
+          "outputCost": 20
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "premium",
+        "context_length": 1050000,
+        "display": {
+          "badge": null,
+          "description": "OpenAI flagship for complex coding, visual design & research",
+          "group": "OpenAI",
+          "label": "GPT-6.3 Astra",
+          "notice": null,
+          "order": 100
+        },
+        "id": "gpt-6.3-astra",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-provider",
+        "name": "GPT-6.3 Astra",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.4,
+          "cacheWrite1hCost": 0,
+          "cacheWriteCost": 10,
+          "contextTiers": [
+            {
+              "maxContext": 272000,
+              "rates": {
+                "cacheReadCost": 0.4,
+                "cacheWrite1hCost": 0,
+                "cacheWriteCost": 10,
+                "inputCost": 8,
+                "outputCost": 40
+              }
+            },
+            {
+              "rates": {
+                "cacheReadCost": 0.8,
+                "cacheWrite1hCost": 0,
+                "cacheWriteCost": 20,
+                "inputCost": 16,
+                "outputCost": 60
+              }
+            }
+          ],
+          "inputCost": 8,
+          "outputCost": 40
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "flagship GLM for coding and agents with 1M context",
+          "group": "Open Source",
+          "label": "GLM-5.4",
+          "notice": null,
+          "order": 16
+        },
+        "id": "zai-org/GLM-5.4",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": 128000,
+        "minimumPlan": "individual-goat",
+        "name": "GLM-5.4",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.26,
+          "inputCost": 1.4,
+          "outputCost": 4.4
+        },
+        "reasoningEfforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "flagship multimodal reasoning for long-horizon agents",
+          "group": "Open Source",
+          "label": "MiniMax M4",
+          "notice": null,
+          "order": 22
+        },
+        "id": "minimax/minimax-m4",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "MiniMax M4",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.05,
+          "inputCost": 0.8,
+          "outputCost": 3.1
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "flagship agentic coding with 1M context",
+          "group": "Open Source",
+          "label": "Step 5",
+          "notice": null,
+          "order": 51
+        },
+        "id": "stepfun/Step-5",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-goat",
+        "name": "Step 5",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.1,
+          "inputCost": 1,
+          "outputCost": 2.7
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "fast reasoning for high-volume work & parallel subagents",
+          "group": "Google",
+          "label": "Gemini Helium",
+          "notice": null,
+          "order": 114
+        },
+        "id": "google/gemini-helium",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-goat",
+        "name": "Gemini Helium",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.075,
+          "inputCost": 1.5,
+          "outputCost": 7.5
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "premium",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "fast multimodal reasoning for coding & agents",
+          "group": "Google",
+          "label": "Gemini 4 Neon",
+          "notice": null,
+          "order": 116
+        },
+        "id": "google/gemini-4-neon",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-pro",
+        "name": "Gemini 4 Neon",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.15,
+          "inputCost": 3,
+          "outputCost": 15
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": null,
+          "description": "compact multimodal reasoning with 1M context",
+          "group": "Open Source",
+          "label": "Inkling 2 Mini",
+          "notice": null,
+          "order": 64
+        },
+        "id": "thinkingmachines/inkling-2-mini",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Inkling 2 Mini",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.015,
+          "inputCost": 0.075,
+          "outputCost": 0.3
+        },
+        "reasoningEfforts": [
+          "off",
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1000000,
+        "display": {
+          "badge": null,
+          "description": "multimodal MoE reasoning with 1M context",
+          "group": "Open Source",
+          "label": "Inkling 2 Small",
+          "notice": null,
+          "order": 65
+        },
+        "id": "thinkingmachines/inkling-2-small",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": 128000,
+        "minimumPlan": "individual-go",
+        "name": "Inkling 2 Small",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.03,
+          "inputCost": 0.3,
+          "outputCost": 1
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 262144,
+        "display": {
+          "badge": "free",
+          "description": "open-weight MoE coding model, 2.5B active",
+          "group": "Open Source",
+          "label": "Flint 1.1",
+          "notice": "Flint 1.1 is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+          "order": 67
+        },
+        "id": "recursive/flint-v1.1:free",
+        "inputModalities": [
+          "text"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Flint 1.1",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0,
+          "inputCost": 0,
+          "outputCost": 0
+        },
+        "reasoningEfforts": null,
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": "free",
+          "description": "reasoning model for coding and agentic workflows",
+          "group": "Open Source",
+          "label": "Beam 1.0 Contributor",
+          "notice": "Beam 1.0 Contributor is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+          "order": 69
+        },
+        "id": "reflection/beam-contributor:free",
+        "inputModalities": [
+          "text"
+        ],
+        "maxOutputTokens": 131072,
+        "minimumPlan": "individual-go",
+        "name": "Beam 1.0 Contributor",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0,
+          "inputCost": 0,
+          "outputCost": 0
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": "free",
+          "description": "small stealth model for focused code edits and tool calls",
+          "group": "Stealth",
+          "label": "Tinsel Alpha",
+          "notice": null,
+          "order": 82
+        },
+        "hidden": true,
+        "id": "stealth/tinsel-alpha:free",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Tinsel Alpha",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0,
+          "inputCost": 0,
+          "outputCost": 0
+        },
+        "reasoningEfforts": null,
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "standard-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": "free",
+          "description": "stealth reasoning model with 1M context and image input",
+          "group": "Stealth",
+          "label": "Crux Alpha",
+          "notice": "Crux Alpha is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+          "order": 83
+        },
+        "id": "stealth/crux-alpha:free",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Crux Alpha",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0,
+          "inputCost": 0,
+          "outputCost": 0
+        },
+        "reasoningEfforts": [
+          "off",
+          "high"
+        ],
+        "zdr": false
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "private-reasoning-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": null,
+          "description": "multimodal reasoning for conversational and agentic work",
+          "group": "Meta",
+          "label": "Muse Ember 1.1",
+          "notice": null,
+          "order": 133
+        },
+        "id": "meta/muse-ember-1.1",
+        "inputModalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Muse Ember 1.1",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.002,
+          "inputCost": 0.07,
+          "outputCost": 0.35
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "private-reasoning-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": "free",
+          "description": "multimodal reasoning for conversational and agentic work",
+          "group": "Meta",
+          "label": "Muse Ember 1.1",
+          "notice": "Muse Ember 1.1 is free until December 15 and uses shared capacity, so limits may apply during busy periods",
+          "order": 134
+        },
+        "hidden": true,
+        "id": "meta/muse-ember-1.1:free",
+        "inputModalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Muse Ember 1.1",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0,
+          "inputCost": 0,
+          "outputCost": 0
+        },
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": null,
+          "description": "open-weight reasoning model for coding & agents",
+          "group": "Open Source",
+          "label": "Mistral 5 Flash",
+          "notice": null,
+          "order": 77
+        },
+        "id": "mistral/mistral-5-flash",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Mistral 5 Flash",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.025,
+          "inputCost": 0.21,
+          "outputCost": 0.6
+        },
+        "reasoningEfforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": null,
+          "description": "fastest, lowest-cost Mistral 5 reasoning model",
+          "group": "Open Source",
+          "label": "Mistral 5 Nano",
+          "notice": null,
+          "order": 78
+        },
+        "id": "mistral/mistral-5-nano",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "Mistral 5 Nano",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.0125,
+          "inputCost": 0.105,
+          "outputCost": 0.3
+        },
+        "reasoningEfforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 1048576,
+        "display": {
+          "badge": null,
+          "description": "1M context, reasoning, tool calling",
+          "group": "Amazon",
+          "label": "Ergo 1.0",
+          "notice": null,
+          "order": 138
+        },
+        "id": "amazon/ergo-1.0",
+        "inputModalities": [
+          "text"
+        ],
+        "maxOutputTokens": 131072,
+        "minimumPlan": "individual-go",
+        "name": "Ergo 1.0",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.03,
+          "cacheWriteCost": 1.25,
+          "inputCost": 1,
+          "outputCost": 3
+        },
+        "reasoningEfforts": null,
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 4194304,
+        "display": {
+          "badge": null,
+          "description": "long-context reasoning model with 4M context",
+          "group": "Subquadratic",
+          "label": "SubQ Savant 1.5",
+          "notice": null,
+          "order": 139
+        },
+        "id": "subquadratic/subq-savant-1.5",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "SubQ Savant 1.5",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.01,
+          "inputCost": 0.1,
+          "outputCost": 0.5
+        },
+        "reasoningEfforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 4194304,
+        "display": {
+          "badge": null,
+          "description": "long-context reasoning model with 4M context",
+          "group": "Subquadratic",
+          "label": "SubQ Savant 1.4",
+          "notice": null,
+          "order": 140
+        },
+        "id": "subquadratic/subq-savant-1.4",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "SubQ Savant 1.4",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0.01,
+          "inputCost": 0.1,
+          "outputCost": 0.5
+        },
+        "reasoningEfforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      },
+      {
+        "aliases": [],
+        "behaviorProfile": "no-deferred-tools-v1",
+        "category": "opensource",
+        "context_length": 4194304,
+        "display": {
+          "badge": "free",
+          "description": "long-context reasoning model with 4M context",
+          "group": "Subquadratic",
+          "label": "SubQ Savant 1.4",
+          "notice": "SubQ Savant 1.4 is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+          "order": 141
+        },
+        "hidden": true,
+        "id": "subquadratic/subq-savant-1.4:free",
+        "inputModalities": [
+          "text",
+          "image"
+        ],
+        "maxOutputTokens": null,
+        "minimumPlan": "individual-go",
+        "name": "SubQ Savant 1.4",
+        "object": "model",
+        "owned_by": "command-code",
+        "pricing": {
+          "cacheReadCost": 0,
+          "inputCost": 0,
+          "outputCost": 0
+        },
+        "reasoningEfforts": [
+          "low",
+          "high",
+          "max"
+        ],
+        "zdr": true
+      }
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "id": "claude-sonnet-5-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "best combo of speed & intelligence (recommended)",
+              "group": "Anthropic",
+              "label": "Claude Sonnet 5.5",
+              "notice": null,
+              "order": 74
+            },
+            "current": {
+              "badge": null,
+              "description": "prev Sonnet, still fast & capable",
+              "group": "Anthropic",
+              "label": "Claude Sonnet 5.5",
+              "notice": null,
+              "order": 86
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-sonnet-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "prev Sonnet, still fast & capable",
+              "group": "Anthropic",
+              "label": "Claude Sonnet 5",
+              "notice": null,
+              "order": 75
+            },
+            "current": {
+              "badge": null,
+              "description": "older Sonnet, still fast & capable",
+              "group": "Anthropic",
+              "label": "Claude Sonnet 5",
+              "notice": null,
+              "order": 87
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-sonnet-4-6",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "older Sonnet, still fast & capable",
+              "group": "Anthropic",
+              "label": "Claude Sonnet 4.6",
+              "notice": null,
+              "order": 76
+            },
+            "current": {
+              "badge": null,
+              "description": "older Sonnet, still fast & capable",
+              "group": "Anthropic",
+              "label": "Claude Sonnet 4.6",
+              "notice": null,
+              "order": 88
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-fable-5-2",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "most capable for demanding reasoning & long-horizon agents",
+              "group": "Anthropic",
+              "label": "Claude Fable 5.2",
+              "notice": null,
+              "order": 77
+            },
+            "current": {
+              "badge": null,
+              "description": "most capable for demanding reasoning & long-horizon agents",
+              "group": "Anthropic",
+              "label": "Claude Fable 5.2",
+              "notice": null,
+              "order": 89
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-fable-5-1",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "prev Fable, still strong for deep reasoning & agents",
+              "group": "Anthropic",
+              "label": "Claude Fable 5.1",
+              "notice": null,
+              "order": 78
+            },
+            "current": {
+              "badge": null,
+              "description": "prev Fable, still strong for deep reasoning & agents",
+              "group": "Anthropic",
+              "label": "Claude Fable 5.1",
+              "notice": null,
+              "order": 90
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-fable-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "older Fable for deep reasoning & agents",
+              "group": "Anthropic",
+              "label": "Claude Fable 5",
+              "notice": null,
+              "order": 79
+            },
+            "current": {
+              "badge": null,
+              "description": "older Fable for deep reasoning & agents",
+              "group": "Anthropic",
+              "label": "Claude Fable 5",
+              "notice": null,
+              "order": 91
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-opus-5-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "most intelligent Opus for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 5.5",
+              "notice": null,
+              "order": 80
+            },
+            "current": {
+              "badge": null,
+              "description": "prev flagship, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 5.5",
+              "notice": null,
+              "order": 93
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-opus-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "prev flagship, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 5",
+              "notice": null,
+              "order": 81
+            },
+            "current": {
+              "badge": null,
+              "description": "older Opus, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 5",
+              "notice": null,
+              "order": 94
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-opus-4-8",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "older Opus, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 4.8",
+              "notice": null,
+              "order": 82
+            },
+            "current": {
+              "badge": null,
+              "description": "older Opus, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 4.8",
+              "notice": null,
+              "order": 95
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-opus-4-7",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "older Opus, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 4.7",
+              "notice": null,
+              "order": 83
+            },
+            "current": {
+              "badge": null,
+              "description": "older Opus, still strong for agents and coding",
+              "group": "Anthropic",
+              "label": "Claude Opus 4.7",
+              "notice": null,
+              "order": 96
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-haiku-5-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "fastest & most compact, great for quick tasks",
+              "group": "Anthropic",
+              "label": "Claude Haiku 5.5",
+              "notice": null,
+              "order": 84
+            },
+            "current": {
+              "badge": null,
+              "description": "fastest & most compact, great for quick tasks",
+              "group": "Anthropic",
+              "label": "Claude Haiku 5.5",
+              "notice": null,
+              "order": 97
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-haiku-4-5-20251001",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "prev Haiku, still fast for quick tasks",
+              "group": "Anthropic",
+              "label": "Claude Haiku 4.5",
+              "notice": null,
+              "order": 85
+            },
+            "current": {
+              "badge": null,
+              "description": "prev Haiku, still fast for quick tasks",
+              "group": "Anthropic",
+              "label": "Claude Haiku 4.5",
+              "notice": null,
+              "order": 98
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6-astra",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "most capable OpenAI model for demanding reasoning & agents",
+              "group": "OpenAI",
+              "label": "GPT-6 Astra",
+              "notice": null,
+              "order": 86
+            },
+            "current": {
+              "badge": null,
+              "description": "most capable OpenAI model for demanding reasoning & agents",
+              "group": "OpenAI",
+              "label": "GPT-6 Astra",
+              "notice": null,
+              "order": 99
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "OpenAI flagship for the hardest engineering & research",
+              "group": "OpenAI",
+              "label": "GPT-6.2 Astra",
+              "notice": null,
+              "order": 87
+            },
+            "current": {
+              "badge": null,
+              "description": "prev Astra, still strong for hard engineering & research",
+              "group": "OpenAI",
+              "label": "GPT-6.2 Astra",
+              "notice": null,
+              "order": 101
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "efficient, versatile OpenAI model for everyday coding",
+              "group": "OpenAI",
+              "label": "GPT-6.2 Sol",
+              "notice": null,
+              "order": 88
+            },
+            "current": {
+              "badge": null,
+              "description": "efficient, versatile OpenAI model for everyday coding",
+              "group": "OpenAI",
+              "label": "GPT-6.2 Sol",
+              "notice": null,
+              "order": 102
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6.1-sol",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "near-Astra performance for complex work at a lower cost",
+              "group": "OpenAI",
+              "label": "GPT-6.1 Sol",
+              "notice": null,
+              "order": 89
+            },
+            "current": {
+              "badge": null,
+              "description": "near-Astra performance for complex work at a lower cost",
+              "group": "OpenAI",
+              "label": "GPT-6.1 Sol",
+              "notice": null,
+              "order": 103
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6.1-terra",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "fast, efficient model for visual reasoning, computer use & writing",
+              "group": "OpenAI",
+              "label": "GPT-6.1 Terra",
+              "notice": null,
+              "order": 90
+            },
+            "current": {
+              "badge": null,
+              "description": "fast, efficient model for visual reasoning, computer use & writing",
+              "group": "OpenAI",
+              "label": "GPT-6.1 Terra",
+              "notice": null,
+              "order": 104
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6-sol",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "built for complex coding & agentic workflows",
+              "group": "OpenAI",
+              "label": "GPT-6 Sol",
+              "notice": null,
+              "order": 91
+            },
+            "current": {
+              "badge": null,
+              "description": "built for complex coding & agentic workflows",
+              "group": "OpenAI",
+              "label": "GPT-6 Sol",
+              "notice": null,
+              "order": 105
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-6-luna",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "most efficient OpenAI model for focused, high-volume tasks",
+              "group": "OpenAI",
+              "label": "GPT-6 Luna",
+              "notice": null,
+              "order": 92
+            },
+            "current": {
+              "badge": null,
+              "description": "most efficient OpenAI model for focused, high-volume tasks",
+              "group": "OpenAI",
+              "label": "GPT-6 Luna",
+              "notice": null,
+              "order": 106
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.6-sol",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier model for complex professional work",
+              "group": "OpenAI",
+              "label": "GPT-5.6 Sol",
+              "notice": null,
+              "order": 93
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier model for complex professional work",
+              "group": "OpenAI",
+              "label": "GPT-5.6 Sol",
+              "notice": null,
+              "order": 107
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.6-terra",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "balances intelligence and cost",
+              "group": "OpenAI",
+              "label": "GPT-5.6 Terra",
+              "notice": null,
+              "order": 94
+            },
+            "current": {
+              "badge": null,
+              "description": "balances intelligence and cost",
+              "group": "OpenAI",
+              "label": "GPT-5.6 Terra",
+              "notice": null,
+              "order": 108
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.6-luna",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "optimized for cost-sensitive workloads",
+              "group": "OpenAI",
+              "label": "GPT-5.6 Luna",
+              "notice": null,
+              "order": 95
+            },
+            "current": {
+              "badge": null,
+              "description": "optimized for cost-sensitive workloads",
+              "group": "OpenAI",
+              "label": "GPT-5.6 Luna",
+              "notice": null,
+              "order": 109
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "latest frontier model for general complex work",
+              "group": "OpenAI",
+              "label": "GPT-5.5",
+              "notice": null,
+              "order": 96
+            },
+            "current": {
+              "badge": null,
+              "description": "latest frontier model for general complex work",
+              "group": "OpenAI",
+              "label": "GPT-5.5",
+              "notice": null,
+              "order": 110
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.4",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier model for general complex work",
+              "group": "OpenAI",
+              "label": "GPT-5.4",
+              "notice": null,
+              "order": 97
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier model for general complex work",
+              "group": "OpenAI",
+              "label": "GPT-5.4",
+              "notice": null,
+              "order": 111
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.3-codex",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier coding model",
+              "group": "OpenAI",
+              "label": "GPT-5.3 Codex",
+              "notice": null,
+              "order": 98
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier coding model",
+              "group": "OpenAI",
+              "label": "GPT-5.3 Codex",
+              "notice": null,
+              "order": 112
+            }
+          }
+        }
+      },
+      {
+        "id": "gpt-5.4-mini",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "fast, cost-effective model for everyday tasks",
+              "group": "OpenAI",
+              "label": "GPT-5.4 Mini",
+              "notice": null,
+              "order": 99
+            },
+            "current": {
+              "badge": null,
+              "description": "fast, cost-effective model for everyday tasks",
+              "group": "OpenAI",
+              "label": "GPT-5.4 Mini",
+              "notice": null,
+              "order": 113
+            }
+          }
+        }
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-ultrafast",
+        "fields": {
+          "pricing": {
+            "baseline": {
+              "cacheReadCost": 0.048,
+              "inputCost": 2.4,
+              "outputCost": 9.6
+            },
+            "current": {
+              "cacheReadCost": 0.024,
+              "inputCost": 1.2,
+              "outputCost": 4.8
+            }
+          }
+        }
+      },
+      {
+        "id": "zai-org/GLM-5.3",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier coding with emergent cyber capabilities",
+              "group": "Open Source",
+              "label": "GLM-5.3",
+              "notice": null,
+              "order": 16
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier coding with emergent cyber capabilities",
+              "group": "Open Source",
+              "label": "GLM-5.3",
+              "notice": null,
+              "order": 17
+            }
+          }
+        }
+      },
+      {
+        "id": "zai-org/GLM-5.2",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "powerful coding with 1M context and long-horizon tasks",
+              "group": "Open Source",
+              "label": "GLM-5.2",
+              "notice": null,
+              "order": 17
+            },
+            "current": {
+              "badge": null,
+              "description": "powerful coding with 1M context and long-horizon tasks",
+              "group": "Open Source",
+              "label": "GLM-5.2",
+              "notice": null,
+              "order": 18
+            }
+          }
+        }
+      },
+      {
+        "id": "zai-org/GLM-5.2-Fast",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "high-throughput GLM-5.2 with 1M context",
+              "group": "Open Source",
+              "label": "GLM-5.2 Fast",
+              "notice": null,
+              "order": 18
+            },
+            "current": {
+              "badge": null,
+              "description": "high-throughput GLM-5.2 with 1M context",
+              "group": "Open Source",
+              "label": "GLM-5.2 Fast",
+              "notice": null,
+              "order": 19
+            }
+          }
+        }
+      },
+      {
+        "id": "zai-org/GLM-5.1",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "long-horizon autonomous coding agent",
+              "group": "Open Source",
+              "label": "GLM-5.1",
+              "notice": null,
+              "order": 19
+            },
+            "current": {
+              "badge": null,
+              "description": "long-horizon autonomous coding agent",
+              "group": "Open Source",
+              "label": "GLM-5.1",
+              "notice": null,
+              "order": 20
+            }
+          }
+        }
+      },
+      {
+        "id": "zai-org/GLM-5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multi-mode thinking & long-range planning",
+              "group": "Open Source",
+              "label": "GLM-5",
+              "notice": null,
+              "order": 20
+            },
+            "current": {
+              "badge": null,
+              "description": "multi-mode thinking & long-range planning",
+              "group": "Open Source",
+              "label": "GLM-5",
+              "notice": null,
+              "order": 21
+            }
+          }
+        }
+      },
+      {
+        "id": "minimax/minimax-m3.1-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multimodal coding with tunable thinking depth",
+              "group": "Open Source",
+              "label": "MiniMax M3.1 Flash",
+              "notice": null,
+              "order": 21
+            },
+            "current": {
+              "badge": null,
+              "description": "multimodal coding with tunable thinking depth",
+              "group": "Open Source",
+              "label": "MiniMax M3.1 Flash",
+              "notice": null,
+              "order": 23
+            }
+          }
+        }
+      },
+      {
+        "id": "minimax/minimax-m3.1-flash:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "multimodal coding with tunable thinking depth",
+              "group": "Open Source",
+              "label": "MiniMax M3.1 Flash",
+              "notice": "MiniMax M3.1 Flash is free and uses shared capacity, so limits may apply during busy periods",
+              "order": 22
+            },
+            "current": {
+              "badge": "free",
+              "description": "multimodal coding with tunable thinking depth",
+              "group": "Open Source",
+              "label": "MiniMax M3.1 Flash",
+              "notice": "MiniMax M3.1 Flash is free and uses shared capacity, so limits may apply during busy periods",
+              "order": 24
+            }
+          }
+        }
+      },
+      {
+        "id": "MiniMaxAI/MiniMax-M3",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier coding, agents & native multimodality",
+              "group": "Open Source",
+              "label": "MiniMax M3",
+              "notice": null,
+              "order": 23
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier coding, agents & native multimodality",
+              "group": "Open Source",
+              "label": "MiniMax M3",
+              "notice": null,
+              "order": 25
+            }
+          }
+        }
+      },
+      {
+        "id": "MiniMaxAI/MiniMax-M2.7",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "end-to-end software engineering agent",
+              "group": "Open Source",
+              "label": "MiniMax M2.7",
+              "notice": null,
+              "order": 24
+            },
+            "current": {
+              "badge": null,
+              "description": "end-to-end software engineering agent",
+              "group": "Open Source",
+              "label": "MiniMax M2.7",
+              "notice": null,
+              "order": 26
+            }
+          }
+        }
+      },
+      {
+        "id": "minimax/minimax-m3-free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "frontier coding, agents & native multimodality",
+              "group": "Open Source",
+              "label": "MiniMax M3",
+              "notice": null,
+              "order": 25
+            },
+            "current": {
+              "badge": "free",
+              "description": "frontier coding, agents & native multimodality",
+              "group": "Open Source",
+              "label": "MiniMax M3",
+              "notice": null,
+              "order": 27
+            }
+          }
+        }
+      },
+      {
+        "id": "minimax/minimax-m2.7-free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "end-to-end software engineering agent",
+              "group": "Open Source",
+              "label": "MiniMax M2.7",
+              "notice": null,
+              "order": 26
+            },
+            "current": {
+              "badge": "free",
+              "description": "end-to-end software engineering agent",
+              "group": "Open Source",
+              "label": "MiniMax M2.7",
+              "notice": null,
+              "order": 28
+            }
+          }
+        }
+      },
+      {
+        "id": "MiniMaxAI/MiniMax-M2.5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "cross-platform full-stack agentic dev",
+              "group": "Open Source",
+              "label": "MiniMax M2.5",
+              "notice": null,
+              "order": 27
+            },
+            "current": {
+              "badge": null,
+              "description": "cross-platform full-stack agentic dev",
+              "group": "Open Source",
+              "label": "MiniMax M2.5",
+              "notice": null,
+              "order": 29
+            }
+          }
+        }
+      },
+      {
+        "id": "ornith/ornith-1.5-122b",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "open-weight MoE for fast agentic coding",
+              "group": "Open Source",
+              "label": "Ornith 1.5 122B",
+              "notice": null,
+              "order": 28
+            },
+            "current": {
+              "badge": null,
+              "description": "open-weight MoE for fast agentic coding",
+              "group": "Open Source",
+              "label": "Ornith 1.5 122B",
+              "notice": null,
+              "order": 30
+            }
+          }
+        }
+      },
+      {
+        "id": "ornith/ornith-1.5-122b:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "open-weight MoE for fast agentic coding",
+              "group": "Open Source",
+              "label": "Ornith 1.5 122B",
+              "notice": "Ornith 1.5 122B is free and uses shared capacity, so limits may apply during busy periods",
+              "order": 29
+            },
+            "current": {
+              "badge": "free",
+              "description": "open-weight MoE for fast agentic coding",
+              "group": "Open Source",
+              "label": "Ornith 1.5 122B",
+              "notice": "Ornith 1.5 122B is free and uses shared capacity, so limits may apply during busy periods",
+              "order": 31
+            }
+          }
+        }
+      },
+      {
+        "id": "xiaomi/mimo-v2.6-pro",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "flagship multimodal agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "MiMo V2.6 Pro",
+              "notice": null,
+              "order": 30
+            },
+            "current": {
+              "badge": null,
+              "description": "flagship multimodal agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "MiMo V2.6 Pro",
+              "notice": null,
+              "order": 32
+            }
+          },
+          "reasoningEfforts": {
+            "baseline": null,
+            "current": [
+              "off",
+              "high"
+            ]
+          }
+        }
+      },
+      {
+        "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "low-latency serving tier of MiMo V2.6 Pro",
+              "group": "Open Source",
+              "label": "MiMo V2.6 Pro UltraSpeed",
+              "notice": null,
+              "order": 31
+            },
+            "current": {
+              "badge": null,
+              "description": "low-latency serving tier of MiMo V2.6 Pro",
+              "group": "Open Source",
+              "label": "MiMo V2.6 Pro UltraSpeed",
+              "notice": null,
+              "order": 33
+            }
+          },
+          "reasoningEfforts": {
+            "baseline": null,
+            "current": [
+              "off",
+              "high"
+            ]
+          }
+        }
+      },
+      {
+        "id": "xiaomi/mimo-v2.6-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "efficient multimodal agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "MiMo V2.6 Flash",
+              "notice": null,
+              "order": 32
+            },
+            "current": {
+              "badge": null,
+              "description": "efficient multimodal agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "MiMo V2.6 Flash",
+              "notice": null,
+              "order": 34
+            }
+          },
+          "reasoningEfforts": {
+            "baseline": null,
+            "current": [
+              "off",
+              "high"
+            ]
+          }
+        }
+      },
+      {
+        "id": "xiaomi/mimo-v2.5-pro",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "high-capability long-context agentic coding",
+              "group": "Open Source",
+              "label": "MiMo V2.5 Pro",
+              "notice": null,
+              "order": 33
+            },
+            "current": {
+              "badge": null,
+              "description": "high-capability long-context agentic coding",
+              "group": "Open Source",
+              "label": "MiMo V2.5 Pro",
+              "notice": null,
+              "order": 35
+            }
+          }
+        }
+      },
+      {
+        "id": "xiaomi/mimo-v2.5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "efficient long-context agentic coding",
+              "group": "Open Source",
+              "label": "MiMo V2.5",
+              "notice": null,
+              "order": 34
+            },
+            "current": {
+              "badge": null,
+              "description": "efficient long-context agentic coding",
+              "group": "Open Source",
+              "label": "MiMo V2.5",
+              "notice": null,
+              "order": 36
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen4-Max",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "flagship coding, agentic & knowledge work",
+              "group": "Open Source",
+              "label": "Qwen 4 Max",
+              "notice": null,
+              "order": 35
+            },
+            "current": {
+              "badge": null,
+              "description": "flagship coding, agentic & knowledge work",
+              "group": "Open Source",
+              "label": "Qwen 4 Max",
+              "notice": null,
+              "order": 37
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.8-Omni-Flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "omni-modal understanding & multimedia agentic work",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Omni Flash",
+              "notice": null,
+              "order": 36
+            },
+            "current": {
+              "badge": null,
+              "description": "omni-modal understanding & multimedia agentic work",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Omni Flash",
+              "notice": null,
+              "order": 38
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.8-Max-Prime",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "high-speed Qwen 3.8 Max: 1.5–2× faster output",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Max Prime",
+              "notice": null,
+              "order": 37
+            },
+            "current": {
+              "badge": null,
+              "description": "high-speed Qwen 3.8 Max: 1.5–2× faster output",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Max Prime",
+              "notice": null,
+              "order": 39
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.8-Max-0902",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "upgraded Qwen 3.8 Max: stronger coding & agentic tool use",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Max 0902",
+              "notice": null,
+              "order": 38
+            },
+            "current": {
+              "badge": null,
+              "description": "upgraded Qwen 3.8 Max: stronger coding & agentic tool use",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Max 0902",
+              "notice": null,
+              "order": 40
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.8-Max",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "autonomous long-horizon coding & professional work",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Max",
+              "notice": null,
+              "order": 39
+            },
+            "current": {
+              "badge": null,
+              "description": "autonomous long-horizon coding & professional work",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Max",
+              "notice": null,
+              "order": 41
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.8-27B",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "compact vision-language coding & agentic work",
+              "group": "Open Source",
+              "label": "Qwen 3.8 27B",
+              "notice": null,
+              "order": 40
+            },
+            "current": {
+              "badge": null,
+              "description": "compact vision-language coding & agentic work",
+              "group": "Open Source",
+              "label": "Qwen 3.8 27B",
+              "notice": null,
+              "order": 42
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.8-Flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "fast low-cost agentic coding & reasoning",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Flash",
+              "notice": null,
+              "order": 41
+            },
+            "current": {
+              "badge": null,
+              "description": "fast low-cost agentic coding & reasoning",
+              "group": "Open Source",
+              "label": "Qwen 3.8 Flash",
+              "notice": null,
+              "order": 43
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.7-Max",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier coding & long-horizon agent execution",
+              "group": "Open Source",
+              "label": "Qwen 3.7 Max",
+              "notice": null,
+              "order": 42
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier coding & long-horizon agent execution",
+              "group": "Open Source",
+              "label": "Qwen 3.7 Max",
+              "notice": null,
+              "order": 44
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.7-Plus",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "agentic coding & reasoning at lower cost",
+              "group": "Open Source",
+              "label": "Qwen 3.7 Plus",
+              "notice": null,
+              "order": 43
+            },
+            "current": {
+              "badge": null,
+              "description": "agentic coding & reasoning at lower cost",
+              "group": "Open Source",
+              "label": "Qwen 3.7 Plus",
+              "notice": null,
+              "order": 45
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.7-Flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "fast low-cost agentic coding & reasoning",
+              "group": "Open Source",
+              "label": "Qwen 3.7 Flash",
+              "notice": null,
+              "order": 44
+            },
+            "current": {
+              "badge": null,
+              "description": "fast low-cost agentic coding & reasoning",
+              "group": "Open Source",
+              "label": "Qwen 3.7 Flash",
+              "notice": null,
+              "order": 46
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.6-Max-Preview",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "vibe coding & efficient agent execution",
+              "group": "Open Source",
+              "label": "Qwen 3.6 Max Preview",
+              "notice": null,
+              "order": 45
+            },
+            "current": {
+              "badge": null,
+              "description": "vibe coding & efficient agent execution",
+              "group": "Open Source",
+              "label": "Qwen 3.6 Max Preview",
+              "notice": null,
+              "order": 47
+            }
+          }
+        }
+      },
+      {
+        "id": "Qwen/Qwen3.6-Plus",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "agentic coding & reasoning",
+              "group": "Open Source",
+              "label": "Qwen 3.6 Plus",
+              "notice": null,
+              "order": 46
+            },
+            "current": {
+              "badge": null,
+              "description": "agentic coding & reasoning",
+              "group": "Open Source",
+              "label": "Qwen 3.6 Plus",
+              "notice": null,
+              "order": 48
+            }
+          }
+        }
+      },
+      {
+        "id": "meituan/LongCat-2.0",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "trillion-parameter agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "LongCat 2.0",
+              "notice": null,
+              "order": 47
+            },
+            "current": {
+              "badge": null,
+              "description": "trillion-parameter agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "LongCat 2.0",
+              "notice": null,
+              "order": 49
+            }
+          }
+        }
+      },
+      {
+        "id": "meituan/LongCat-2.0:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "trillion-parameter agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "LongCat 2.0",
+              "notice": null,
+              "order": 48
+            },
+            "current": {
+              "badge": "free",
+              "description": "trillion-parameter agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "LongCat 2.0",
+              "notice": null,
+              "order": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "stepfun/Step-5-Preview",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "600B sparse-MoE agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "Step 5 Preview",
+              "notice": null,
+              "order": 49
+            },
+            "current": {
+              "badge": null,
+              "description": "600B sparse-MoE agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "Step 5 Preview",
+              "notice": null,
+              "order": 52
+            }
+          },
+          "hidden": {
+            "baseline": null,
+            "current": true
+          }
+        }
+      },
+      {
+        "id": "stepfun/Step-3.7-Flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multimodal sparse-MoE reasoning",
+              "group": "Open Source",
+              "label": "Step 3.7 Flash",
+              "notice": null,
+              "order": 50
+            },
+            "current": {
+              "badge": null,
+              "description": "multimodal sparse-MoE reasoning",
+              "group": "Open Source",
+              "label": "Step 3.7 Flash",
+              "notice": null,
+              "order": 53
+            }
+          }
+        }
+      },
+      {
+        "id": "stepfun/Step-3.5-Flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "fast sparse-MoE agentic reasoning",
+              "group": "Open Source",
+              "label": "Step 3.5 Flash",
+              "notice": null,
+              "order": 51
+            },
+            "current": {
+              "badge": null,
+              "description": "fast sparse-MoE agentic reasoning",
+              "group": "Open Source",
+              "label": "Step 3.5 Flash",
+              "notice": null,
+              "order": 54
+            }
+          }
+        }
+      },
+      {
+        "id": "tencent/Hy3",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "sparse-MoE reasoning & agentic tool use",
+              "group": "Open Source",
+              "label": "Tencent Hy3 (Free)",
+              "notice": null,
+              "order": 52
+            },
+            "current": {
+              "badge": "free",
+              "description": "sparse-MoE reasoning & agentic tool use",
+              "group": "Open Source",
+              "label": "Tencent Hy3 (Free)",
+              "notice": null,
+              "order": 55
+            }
+          }
+        }
+      },
+      {
+        "id": "tencent/hy3-paid",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "sparse-MoE reasoning & agentic tool use",
+              "group": "Open Source",
+              "label": "Tencent Hy3",
+              "notice": null,
+              "order": 53
+            },
+            "current": {
+              "badge": null,
+              "description": "sparse-MoE reasoning & agentic tool use",
+              "group": "Open Source",
+              "label": "Tencent Hy3",
+              "notice": null,
+              "order": 56
+            }
+          }
+        }
+      },
+      {
+        "id": "tencent/hy4",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "long-horizon agentic coding with image understanding",
+              "group": "Open Source",
+              "label": "Tencent Hy4",
+              "notice": null,
+              "order": 54
+            },
+            "current": {
+              "badge": null,
+              "description": "long-horizon agentic coding with image understanding",
+              "group": "Open Source",
+              "label": "Tencent Hy4",
+              "notice": null,
+              "order": 57
+            }
+          }
+        }
+      },
+      {
+        "id": "tencent/hy4-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "low-cost Hy4 for coding, reasoning & agentic work",
+              "group": "Open Source",
+              "label": "Tencent Hy4 Flash",
+              "notice": null,
+              "order": 55
+            },
+            "current": {
+              "badge": null,
+              "description": "low-cost Hy4 for coding, reasoning & agentic work",
+              "group": "Open Source",
+              "label": "Tencent Hy4 Flash",
+              "notice": null,
+              "order": 58
+            }
+          }
+        }
+      },
+      {
+        "id": "tencent/hy4-preview",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "agentic coding & sustained multi-step tool use",
+              "group": "Open Source",
+              "label": "Tencent Hy4 Preview",
+              "notice": null,
+              "order": 56
+            },
+            "current": {
+              "badge": null,
+              "description": "agentic coding & sustained multi-step tool use",
+              "group": "Open Source",
+              "label": "Tencent Hy4 Preview",
+              "notice": null,
+              "order": 59
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-4-carbon",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "complex software engineering & sustained agent workflows",
+              "group": "Google",
+              "label": "Gemini 4 Carbon",
+              "notice": null,
+              "order": 100
+            },
+            "current": {
+              "badge": null,
+              "description": "complex software engineering & sustained agent workflows",
+              "group": "Google",
+              "label": "Gemini 4 Carbon",
+              "notice": null,
+              "order": 115
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-4-argon",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multimodal reasoning for documents and agent workflows",
+              "group": "Google",
+              "label": "Gemini 4 Argon",
+              "notice": null,
+              "order": 101
+            },
+            "current": {
+              "badge": null,
+              "description": "multimodal reasoning for documents and agent workflows",
+              "group": "Google",
+              "label": "Gemini 4 Argon",
+              "notice": null,
+              "order": 117
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "newest Gemini Flash, improved core reasoning",
+              "group": "Google",
+              "label": "Gemini 3.8 Flash",
+              "notice": null,
+              "order": 102
+            },
+            "current": {
+              "badge": null,
+              "description": "newest Gemini Flash, improved core reasoning",
+              "group": "Google",
+              "label": "Gemini 3.8 Flash",
+              "notice": null,
+              "order": 118
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "higher-quality coding & agentic workflows, fewer tokens",
+              "group": "Google",
+              "label": "Gemini 3.7 Flash",
+              "notice": null,
+              "order": 103
+            },
+            "current": {
+              "badge": null,
+              "description": "higher-quality coding & agentic workflows, fewer tokens",
+              "group": "Google",
+              "label": "Gemini 3.7 Flash",
+              "notice": null,
+              "order": 119
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "previous Gemini Flash, still fast & capable",
+              "group": "Google",
+              "label": "Gemini 3.6 Flash",
+              "notice": null,
+              "order": 104
+            },
+            "current": {
+              "badge": null,
+              "description": "previous Gemini Flash, still fast & capable",
+              "group": "Google",
+              "label": "Gemini 3.6 Flash",
+              "notice": null,
+              "order": 120
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-3.5-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "Pro-level coding proficiency, parallel agentic execution",
+              "group": "Google",
+              "label": "Gemini 3.5 Flash",
+              "notice": null,
+              "order": 105
+            },
+            "current": {
+              "badge": null,
+              "description": "Pro-level coding proficiency, parallel agentic execution",
+              "group": "Google",
+              "label": "Gemini 3.5 Flash",
+              "notice": null,
+              "order": 121
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-3.5-flash-lite",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "upgraded agentic capabilities, ideal for subagents",
+              "group": "Google",
+              "label": "Gemini 3.5 Flash Lite",
+              "notice": null,
+              "order": 106
+            },
+            "current": {
+              "badge": null,
+              "description": "upgraded agentic capabilities, ideal for subagents",
+              "group": "Google",
+              "label": "Gemini 3.5 Flash Lite",
+              "notice": null,
+              "order": 122
+            }
+          }
+        }
+      },
+      {
+        "id": "google/gemini-3.1-flash-lite",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "high-volume workhorse model with implicit caching",
+              "group": "Google",
+              "label": "Gemini 3.1 Flash Lite",
+              "notice": null,
+              "order": 107
+            },
+            "current": {
+              "badge": null,
+              "description": "high-volume workhorse model with implicit caching",
+              "group": "Google",
+              "label": "Gemini 3.1 Flash Lite",
+              "notice": null,
+              "order": 123
+            }
+          }
+        }
+      },
+      {
+        "id": "sakana/fugu-ultra",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multi-agent orchestration across frontier models",
+              "group": "Sakana",
+              "label": "Fugu Ultra",
+              "notice": null,
+              "order": 108
+            },
+            "current": {
+              "badge": null,
+              "description": "multi-agent orchestration across frontier models",
+              "group": "Sakana",
+              "label": "Fugu Ultra",
+              "notice": null,
+              "order": 124
+            }
+          }
+        }
+      },
+      {
+        "id": "nvidia/nemotron-3-ultra-550b-a55b",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "open reasoning model for long-horizon autonomous agents",
+              "group": "Open Source",
+              "label": "Nemotron 3 Ultra",
+              "notice": null,
+              "order": 57
+            },
+            "current": {
+              "badge": null,
+              "description": "open reasoning model for long-horizon autonomous agents",
+              "group": "Open Source",
+              "label": "Nemotron 3 Ultra",
+              "notice": null,
+              "order": 60
+            }
+          }
+        }
+      },
+      {
+        "id": "nvidia/nemotron-3.5-super-vl",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "open vision-language model for coding and documents",
+              "group": "Open Source",
+              "label": "Nemotron 3.5 Super VL",
+              "notice": null,
+              "order": 58
+            },
+            "current": {
+              "badge": null,
+              "description": "open vision-language model for coding and documents",
+              "group": "Open Source",
+              "label": "Nemotron 3.5 Super VL",
+              "notice": null,
+              "order": 61
+            }
+          }
+        }
+      },
+      {
+        "id": "thinkingmachines/inkling",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multimodal MoE reasoning",
+              "group": "Open Source",
+              "label": "Inkling",
+              "notice": null,
+              "order": 59
+            },
+            "current": {
+              "badge": null,
+              "description": "multimodal MoE reasoning",
+              "group": "Open Source",
+              "label": "Inkling",
+              "notice": null,
+              "order": 62
+            }
+          }
+        }
+      },
+      {
+        "id": "thinkingmachines/inkling-small",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "lightweight MoE reasoning at lower cost and latency",
+              "group": "Open Source",
+              "label": "Inkling Small",
+              "notice": null,
+              "order": 60
+            },
+            "current": {
+              "badge": null,
+              "description": "lightweight MoE reasoning at lower cost and latency",
+              "group": "Open Source",
+              "label": "Inkling Small",
+              "notice": null,
+              "order": 63
+            }
+          }
+        }
+      },
+      {
+        "id": "thinkingmachines/inkling-2-small:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "multimodal MoE reasoning with 1M context",
+              "group": "Open Source",
+              "label": "Inkling 2 Small",
+              "notice": "Inkling 2 Small is free and uses shared capacity, so limits may apply during busy periods. 200 requests a day per account",
+              "order": 61
+            },
+            "current": {
+              "badge": "free",
+              "description": "multimodal MoE reasoning with 1M context",
+              "group": "Open Source",
+              "label": "Inkling 2 Small",
+              "notice": null,
+              "order": 66
+            }
+          },
+          "hidden": {
+            "baseline": null,
+            "current": true
+          }
+        }
+      },
+      {
+        "id": "recursive/flint-v1.0:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "open-weight MoE coding model, 2.5B active",
+              "group": "Open Source",
+              "label": "Flint",
+              "notice": "Flint is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+              "order": 62
+            },
+            "current": {
+              "badge": "free",
+              "description": "open-weight MoE coding model, 2.5B active",
+              "group": "Open Source",
+              "label": "Flint",
+              "notice": null,
+              "order": 68
+            }
+          },
+          "hidden": {
+            "baseline": null,
+            "current": true
+          }
+        }
+      },
+      {
+        "id": "stealth/space-bunny-alpha",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "stealth model with 1M context",
+              "group": "Stealth",
+              "label": "Space Bunny Alpha",
+              "notice": null,
+              "order": 70
+            },
+            "current": {
+              "badge": "free",
+              "description": "stealth model with 1M context",
+              "group": "Stealth",
+              "label": "Space Bunny Alpha",
+              "notice": null,
+              "order": 79
+            }
+          }
+        }
+      },
+      {
+        "id": "stealth/pixel-canary",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "stealth coding model for web and mobile apps",
+              "group": "Stealth",
+              "label": "Pixel Canary",
+              "notice": null,
+              "order": 71
+            },
+            "current": {
+              "badge": "free",
+              "description": "stealth coding model for web and mobile apps",
+              "group": "Stealth",
+              "label": "Pixel Canary",
+              "notice": null,
+              "order": 80
+            }
+          }
+        }
+      },
+      {
+        "id": "stealth/glyph-cluster:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "stealth reasoning model in early access",
+              "group": "Stealth",
+              "label": "Glyph Cluster",
+              "notice": "Glyph Cluster is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+              "order": 72
+            },
+            "current": {
+              "badge": "free",
+              "description": "stealth reasoning model in early access",
+              "group": "Stealth",
+              "label": "Glyph Cluster",
+              "notice": "Glyph Cluster is free and uses shared capacity, so limits may apply during busy periods. 1000 requests a day per account",
+              "order": 81
+            }
+          }
+        }
+      },
+      {
+        "id": "stealth/crouton-alpha",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "lightweight stealth model for agentic sub-tasks, 1M context",
+              "group": "Stealth",
+              "label": "Crouton Alpha",
+              "notice": null,
+              "order": 73
+            },
+            "current": {
+              "badge": "free",
+              "description": "lightweight stealth model for agentic sub-tasks, 1M context",
+              "group": "Stealth",
+              "label": "Crouton Alpha",
+              "notice": null,
+              "order": 84
+            }
+          }
+        }
+      },
+      {
+        "id": "reflection/beam:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "reasoning model for coding and agentic workflows",
+              "group": "Open Source",
+              "label": "Beam 1.0",
+              "notice": null,
+              "order": 63
+            },
+            "current": {
+              "badge": "free",
+              "description": "reasoning model for coding and agentic workflows",
+              "group": "Open Source",
+              "label": "Beam 1.0",
+              "notice": null,
+              "order": 70
+            }
+          }
+        }
+      },
+      {
+        "id": "poolside/laguna-s-2.1-free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "open-weight agentic coding and long-horizon work",
+              "group": "Open Source",
+              "label": "Laguna S 2.1",
+              "notice": null,
+              "order": 64
+            },
+            "current": {
+              "badge": "free",
+              "description": "open-weight agentic coding and long-horizon work",
+              "group": "Open Source",
+              "label": "Laguna S 2.1",
+              "notice": null,
+              "order": 71
+            }
+          }
+        }
+      },
+      {
+        "id": "inclusionai/ling-3.1-flash:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash",
+              "notice": null,
+              "order": 65
+            },
+            "current": {
+              "badge": "free",
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash",
+              "notice": null,
+              "order": 72
+            }
+          }
+        }
+      },
+      {
+        "id": "inclusionai/ling-3.1-flash",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash",
+              "notice": null,
+              "order": 66
+            },
+            "current": {
+              "badge": null,
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash",
+              "notice": null,
+              "order": 73
+            }
+          }
+        }
+      },
+      {
+        "id": "inclusionai/ling-3.1-flash-1019",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash 1019",
+              "notice": null,
+              "order": 67
+            },
+            "current": {
+              "badge": null,
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash 1019",
+              "notice": null,
+              "order": 74
+            }
+          }
+        }
+      },
+      {
+        "id": "inclusionai/ling-3.1-flash-1019:free",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": "free",
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash 1019",
+              "notice": "Ling 3.1 Flash 1019 is free and uses shared capacity, so limits may apply during busy periods. 100 requests a day per account",
+              "order": 68
+            },
+            "current": {
+              "badge": "free",
+              "description": "hybrid-reasoning MoE for coding & tool-using agents",
+              "group": "Open Source",
+              "label": "Ling 3.1 Flash 1019",
+              "notice": "Ling 3.1 Flash 1019 is free and uses shared capacity, so limits may apply during busy periods. 100 requests a day per account",
+              "order": 75
+            }
+          }
+        }
+      },
+      {
+        "id": "meta/muse-spark-1.1",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "agentic performance, tool use, and computer use",
+              "group": "Meta",
+              "label": "Muse Spark 1.1",
+              "notice": null,
+              "order": 109
+            },
+            "current": {
+              "badge": null,
+              "description": "agentic performance, tool use, and computer use",
+              "group": "Meta",
+              "label": "Muse Spark 1.1",
+              "notice": null,
+              "order": 125
+            }
+          }
+        }
+      },
+      {
+        "id": "meta/muse-spark-1.2",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "coding-optimized for agentic workflows and large codebases",
+              "group": "Meta",
+              "label": "Muse Spark 1.2",
+              "notice": "Muse Spark 1.2 is going through upstream inference issues at Meta, not Command Code. Expect slower responses and occasional rate limits.",
+              "order": 110
+            },
+            "current": {
+              "badge": null,
+              "description": "coding-optimized for agentic workflows and large codebases",
+              "group": "Meta",
+              "label": "Muse Spark 1.2",
+              "notice": "Muse Spark 1.2 is going through upstream inference issues at Meta, not Command Code. Expect slower responses and occasional rate limits.",
+              "order": 126
+            }
+          }
+        }
+      },
+      {
+        "id": "meta/muse-spark-1.2-contributor",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "Muse Spark 1.2 at ~95% off",
+              "group": "Meta",
+              "label": "Muse Spark 1.2 Contributor",
+              "notice": "Muse Spark 1.2 Contributor is going through upstream inference issues at Meta, not Command Code. Expect slower responses and occasional rate limits.",
+              "order": 111
+            },
+            "current": {
+              "badge": null,
+              "description": "Muse Spark 1.2 at ~95% off",
+              "group": "Meta",
+              "label": "Muse Spark 1.2 Contributor",
+              "notice": null,
+              "order": 127
+            }
+          },
+          "hidden": {
+            "baseline": null,
+            "current": true
+          }
+        }
+      },
+      {
+        "id": "meta/muse-spark-1.3",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multimodal reasoning for long-horizon agentic and coding workflows",
+              "group": "Meta",
+              "label": "Muse Spark 1.3",
+              "notice": null,
+              "order": 112
+            },
+            "current": {
+              "badge": null,
+              "description": "multimodal reasoning for long-horizon agentic and coding workflows",
+              "group": "Meta",
+              "label": "Muse Spark 1.3",
+              "notice": null,
+              "order": 128
+            }
+          }
+        }
+      },
+      {
+        "id": "meta/muse-spark-1.3-contributor",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "Muse Spark 1.3 at up to 95% off",
+              "group": "Meta",
+              "label": "Muse Spark 1.3 Contributor",
+              "notice": null,
+              "order": 113
+            },
+            "current": {
+              "badge": null,
+              "description": "Muse Spark 1.3 at up to 95% off",
+              "group": "Meta",
+              "label": "Muse Spark 1.3 Contributor",
+              "notice": null,
+              "order": 129
+            }
+          },
+          "hidden": {
+            "baseline": null,
+            "current": true
+          }
+        }
+      },
+      {
+        "id": "meta/muse-spark-open",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "open-weight Muse Spark for coding and agentic workflows",
+              "group": "Meta",
+              "label": "Muse Spark Open",
+              "notice": null,
+              "order": 114
+            },
+            "current": {
+              "badge": null,
+              "description": "open-weight Muse Spark for coding and agentic workflows",
+              "group": "Meta",
+              "label": "Muse Spark Open",
+              "notice": null,
+              "order": 130
+            }
+          }
+        }
+      },
+      {
+        "id": "meta/muse-wonder-1.0",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier coding, long-running agents and advanced computer use",
+              "group": "Meta",
+              "label": "Muse Wonder",
+              "notice": null,
+              "order": 115
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier coding, long-running agents and advanced computer use",
+              "group": "Meta",
+              "label": "Muse Wonder",
+              "notice": null,
+              "order": 131
+            }
+          }
+        }
+      },
+      {
+        "id": "meta/muse-ember",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "multimodal reasoning for conversational and agentic work",
+              "group": "Meta",
+              "label": "Muse Ember",
+              "notice": null,
+              "order": 116
+            },
+            "current": {
+              "badge": null,
+              "description": "multimodal reasoning for conversational and agentic work",
+              "group": "Meta",
+              "label": "Muse Ember",
+              "notice": null,
+              "order": 132
+            }
+          }
+        }
+      },
+      {
+        "id": "xai/grok-4.5",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "smartest model for coding, agentic tasks, knowledge work",
+              "group": "xAI",
+              "label": "Grok 4.5",
+              "notice": null,
+              "order": 117
+            },
+            "current": {
+              "badge": null,
+              "description": "smartest model for coding, agentic tasks, knowledge work",
+              "group": "xAI",
+              "label": "Grok 4.5",
+              "notice": null,
+              "order": 135
+            }
+          }
+        }
+      },
+      {
+        "id": "xai/grok-4.6",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier performance on coding, knowledge work, and STEM",
+              "group": "xAI",
+              "label": "Grok 4.6",
+              "notice": null,
+              "order": 118
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier performance on coding, knowledge work, and STEM",
+              "group": "xAI",
+              "label": "Grok 4.6",
+              "notice": null,
+              "order": 136
+            }
+          }
+        }
+      },
+      {
+        "id": "xai/grok-4.7",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "coding and knowledge work, built for multi-hour tasks",
+              "group": "xAI",
+              "label": "Grok 4.7",
+              "notice": null,
+              "order": 119
+            },
+            "current": {
+              "badge": null,
+              "description": "coding and knowledge work, built for multi-hour tasks",
+              "group": "xAI",
+              "label": "Grok 4.7",
+              "notice": null,
+              "order": 137
+            }
+          }
+        }
+      },
+      {
+        "id": "mistral/mistral-large-4",
+        "fields": {
+          "display": {
+            "baseline": {
+              "badge": null,
+              "description": "frontier open-weight multimodal model for coding & analysis",
+              "group": "Open Source",
+              "label": "Mistral Large 4",
+              "notice": null,
+              "order": 69
+            },
+            "current": {
+              "badge": null,
+              "description": "frontier open-weight multimodal model for coding & analysis",
+              "group": "Open Source",
+              "label": "Mistral Large 4",
+              "notice": null,
+              "order": 76
+            }
+          }
+        }
+      }
+    ],
+    "proxyFallback": {
+      "count": 69,
+      "affected": [
+        {
+          "id": "thinkingmachines/inkling-2-small:free",
+          "baseline": {
+            "id": "thinkingmachines/inkling-2-small:free",
+            "name": "Inkling 2 Small",
+            "context_length": 1048576
+          },
+          "current": {
+            "aliases": [],
+            "behaviorProfile": "no-deferred-tools-v1",
+            "category": "opensource",
+            "context_length": 1048576,
+            "display": {
+              "badge": "free",
+              "description": "multimodal MoE reasoning with 1M context",
+              "group": "Open Source",
+              "label": "Inkling 2 Small",
+              "notice": null,
+              "order": 66
+            },
+            "hidden": true,
+            "id": "thinkingmachines/inkling-2-small:free",
+            "inputModalities": [
+              "text",
+              "image"
+            ],
+            "maxOutputTokens": 131072,
+            "minimumPlan": "individual-go",
+            "name": "Inkling 2 Small",
+            "object": "model",
+            "owned_by": "command-code",
+            "pricing": {
+              "cacheReadCost": 0,
+              "inputCost": 0,
+              "outputCost": 0
+            },
+            "reasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "zdr": false
+          }
+        },
+        {
+          "id": "recursive/flint-v1.0:free",
+          "baseline": {
+            "id": "recursive/flint-v1.0:free",
+            "name": "Flint",
+            "context_length": 262144
+          },
+          "current": {
+            "aliases": [],
+            "behaviorProfile": "no-deferred-tools-v1",
+            "category": "opensource",
+            "context_length": 262144,
+            "display": {
+              "badge": "free",
+              "description": "open-weight MoE coding model, 2.5B active",
+              "group": "Open Source",
+              "label": "Flint",
+              "notice": null,
+              "order": 68
+            },
+            "hidden": true,
+            "id": "recursive/flint-v1.0:free",
+            "inputModalities": [
+              "text"
+            ],
+            "maxOutputTokens": null,
+            "minimumPlan": "individual-go",
+            "name": "Flint",
+            "object": "model",
+            "owned_by": "command-code",
+            "pricing": {
+              "cacheReadCost": 0,
+              "inputCost": 0,
+              "outputCost": 0
+            },
+            "reasoningEfforts": null,
+            "zdr": false
+          }
+        },
+        {
+          "id": "meta/muse-spark-1.3-contributor",
+          "baseline": {
+            "id": "meta/muse-spark-1.3-contributor",
+            "name": "Muse Spark 1.3 Contributor",
+            "context_length": 1048576
+          },
+          "current": {
+            "aliases": [],
+            "behaviorProfile": "private-reasoning-v1",
+            "category": "opensource",
+            "context_length": 1048576,
+            "display": {
+              "badge": null,
+              "description": "Muse Spark 1.3 at up to 95% off",
+              "group": "Meta",
+              "label": "Muse Spark 1.3 Contributor",
+              "notice": null,
+              "order": 129
+            },
+            "hidden": true,
+            "id": "meta/muse-spark-1.3-contributor",
+            "inputModalities": [
+              "text",
+              "image"
+            ],
+            "maxOutputTokens": null,
+            "minimumPlan": "individual-go",
+            "name": "Muse Spark 1.3 Contributor",
+            "object": "model",
+            "owned_by": "command-code",
+            "pricing": {
+              "cacheReadCost": 0.002,
+              "inputCost": 0.1,
+              "outputCost": 0.2
+            },
+            "reasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "zdr": false
+          }
+        },
+        {
+          "id": "stepfun/Step-5-Preview",
+          "baseline": {
+            "id": "stepfun/Step-5-Preview",
+            "name": "Step 5 Preview",
+            "context_length": 1000000
+          },
+          "current": {
+            "aliases": [],
+            "behaviorProfile": "standard-v1",
+            "category": "opensource",
+            "context_length": 1000000,
+            "display": {
+              "badge": null,
+              "description": "600B sparse-MoE agentic coding with 1M context",
+              "group": "Open Source",
+              "label": "Step 5 Preview",
+              "notice": null,
+              "order": 52
+            },
+            "hidden": true,
+            "id": "stepfun/Step-5-Preview",
+            "inputModalities": [
+              "text",
+              "image"
+            ],
+            "maxOutputTokens": null,
+            "minimumPlan": "individual-go",
+            "name": "Step 5 Preview",
+            "object": "model",
+            "owned_by": "command-code",
+            "pricing": {
+              "cacheReadCost": 0.05,
+              "inputCost": 1,
+              "outputCost": 2.7
+            },
+            "reasoningEfforts": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "zdr": false
+          }
+        }
+      ]
+    }
+  },
+  "packageChanges": {
+    "engines": {},
+    "dependencies": {
+      "dotenv": {
+        "baseline": "^17.2.1",
+        "current": null
+      }
+    },
+    "optionalDependencies": {}
+  },
+  "proxyFollowUp": [
+    {
+      "priority": "high",
+      "area": "upstream endpoints",
+      "recommendation": "Follow the CLI /alpha to /v1 route migration for generate, whoami, billing, usage and existing telemetry calls. Keep /provider/v1/models and /provider/v1/systemone unchanged. Do not retry inference across endpoints after partial output."
+    },
+    {
+      "priority": "high",
+      "area": "upgrade_required",
+      "recommendation": "Preserve minVersion in HTTP and stream errors; distinguish client upgrade from legacy Jev plan upgrade. Return an explicit client-version failure without rotating or circuiting keys. Preserve existing plan handling when minVersion is absent."
+    },
+    {
+      "priority": "high",
+      "area": "conversation identity",
+      "recommendation": "Prefer an explicit downstream session ID with stable gateway mapping and caller isolation. Preserve session_id_required as a request error without rotation. Content-derived identity alone cannot identify independent conversations with the same opening history."
+    },
+    {
+      "priority": "normal",
+      "area": "offline fallback",
+      "recommendation": "Refresh fallback CLI version and visible catalog; four current fallback IDs are now hidden. Dynamic catalog remains authoritative; explicitly requested model IDs are not rewritten."
+    },
+    {
+      "priority": "optional",
+      "area": "MOAT",
+      "recommendation": "Expose upstream membership/discount metadata through a bounded usage allowlist if desired. Do not enable x-cmd-moat-credits automatically, because it changes billing choice."
+    },
+    {
+      "priority": "optional",
+      "area": "diagnostics",
+      "recommendation": "Consider bounded server-side receipt diagnostics; x-cmd-span-receipt is new response metadata consumed by CLI tracing, not a finish marker."
+    }
+  ],
+  "validation": {
+    "integrity": "SHA-512 and SHA-1 verified against fixed-version npm metadata",
+    "executedUpstreamCLI": false,
+    "liveInference": false,
+    "clusterCredentialsUsed": false,
+    "functionalProxyChanged": false,
+    "goTestsRun": false
+  },
+  "publicDocumentation": {
+    "checkedAt": "2026-12-24T07:01:23.397134+00:00",
+    "sources": [
+      "https://commandcode.ai/docs/provider#session-id",
+      "https://commandcode.ai/docs/troubleshooting/errors/session_id_required"
+    ],
+    "sessionRequirement": {
+      "scope": "Provider API chat/completions, responses and messages; no documented proof of identical enforcement on CLI generate",
+      "preferredHeader": "CommandCode-Session-Id",
+      "acceptedExistingProxyHeader": "x-session-id",
+      "enforcedPlans": [
+        "GOAT",
+        "Pro",
+        "Max"
+      ],
+      "effectiveAtUTC": "2026-12-23T23:59:00Z",
+      "missingOrInvalidError": {
+        "status": 400,
+        "code": "session_id_required"
+      },
+      "decisionModelsExempt": true
+    },
+    "proxyFindings": {
+      "sendsSessionHeader": true,
+      "sendsThreadID": true,
+      "usesExplicitDownstreamSessionID": false,
+      "rootSource": "Leading system/developer messages plus first non-system message",
+      "rootLimitations": [
+        "Identical opening history merges otherwise separate conversations",
+        "Changed opening history changes derived identity",
+        "Header session ID changes with selected upstream key",
+        "Without configured seed identity changes on restart"
+      ],
+      "sessionRequiredErrorCurrentlyMappedTo": 502,
+      "generic400RotatesKey": false
+    },
+    "liveEnforcementTested": false
+  }
+}
