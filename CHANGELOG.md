@@ -6,6 +6,21 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- React + TypeScript dashboard with Ant Design and Recharts: activity/outcome/model/key charts, request filtering and detail drawer, runtime/cache health and responsive navigation. Adds a Vite scaffold, lockfile, type/lint/unit/browser checks, and frontend builds for Docker, CI and release binaries; generated assets and test output stay ignored.
+- Prometheus inference totals, seconds-based latency histogram (including local rejection, stream failure and cancellation), key eligibility/routing, cache fallback and Go memory/goroutine gauges. Adds per-Pod scrape examples and query documentation while preserving legacy metric names.
+- Read-only Redis verification/fallback status and key breaker reasons; dashboard and metrics polling never triggers upstream billing queries or Redis IO.
+
+### Changed
+
+- Precompress and cache content-hashed dashboard assets; keep page and data responses uncached.
+- Make dashboard authentication optional: when enabled, the dashboard opens
+  directly if `DASHBOARD_API_KEY` is empty. Configured keys still protect its
+  statistics and account-usage APIs. The UI detects the authentication mode,
+  supports polling and credit queries without a key, and asks for login again
+  when authentication becomes required. Inference authentication is independent.
+
 ## [v0.3.8] - 2026-12-24
 
 ### Added

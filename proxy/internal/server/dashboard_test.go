@@ -1,12 +1,14 @@
 package server
 
 import (
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -51,16 +53,31 @@ func dashboardSnapshot(t *testing.T, h http.Handler) stats.Snapshot {
 }
 
 func TestDashboardOptInAndSeparateAuth(t *testing.T) {
-	if r := dashboardGet(New(testConfig(), Deps{}, nil), "/dashboard/api/stats", "proxy-key"); r.Code != 404 {
-		t.Fatal("dashboard enabled by default")
+	for _, path := range []string{"/dashboard/api/config", "/dashboard/api/stats"} {
+		if r := dashboardGet(New(testConfig(), Deps{}, nil), path, "proxy-key"); r.Code != 404 {
+			t.Fatal("dashboard enabled by default")
+		}
 	}
 	h := New(dashboardConfig(), Deps{}, nil)
 	for _, key := range []string{"", "proxy-key", "private-upstream-1", "admin-secret-extra"} {
-		if r := dashboardGet(h, "/dashboard/api/stats", key); r.Code != 401 {
-			t.Fatalf("admin auth accepted %q", key)
+		for _, path := range []string{"/dashboard/api/stats", "/dashboard/api/keys/key-1/usage"} {
+			if r := dashboardGet(h, path, key); r.Code != 401 {
+				t.Fatalf("admin auth accepted %q for %s", key, path)
+			}
 		}
 	}
-	for _, path := range []string{"/dashboard/", "/dashboard/app.js", "/dashboard/style.css"} {
+	html := dashboardGet(h, "/dashboard/", "")
+	if html.Code != 200 {
+		t.Fatal("build dashboard assets first: cd proxy/web && npm ci && npm run build")
+	}
+	paths := []string{"/dashboard/"}
+	for _, match := range regexp.MustCompile(`(?:src|href)="(\./assets/[^" ]+)"`).FindAllStringSubmatch(html.Body.String(), -1) {
+		paths = append(paths, "/dashboard/"+strings.TrimPrefix(match[1], "./"))
+	}
+	if len(paths) < 3 {
+		t.Fatal("dashboard script/style assets missing")
+	}
+	for _, path := range paths {
 		r := dashboardGet(h, path, "")
 		if r.Code != 200 || r.Header().Get("Content-Security-Policy") == "" {
 			t.Fatalf("static asset %s: %d", path, r.Code)
@@ -75,6 +92,55 @@ func TestDashboardOptInAndSeparateAuth(t *testing.T) {
 	data := dashboardSnapshot(t, h)
 	if data.Totals.Requests != 0 {
 		t.Fatal("admin polling counted as inference")
+	}
+}
+
+func TestDashboardOptionalAuthentication(t *testing.T) {
+	for _, key := range []string{"", "admin-secret"} {
+		t.Run(fmt.Sprintf("protected=%t", key != ""), func(t *testing.T) {
+			cfg := dashboardConfig()
+			cfg.DashboardAPIKey = key
+			var calls int
+			h := New(cfg, Deps{FetchUsage: func(_ context.Context, upstreamKey string) (*commandcode.AccountUsage, error) {
+				calls++
+				if upstreamKey != cfg.APIKeys[0] {
+					t.Fatal("usage query used the wrong upstream key")
+				}
+				return &commandcode.AccountUsage{FetchedAt: time.Now()}, nil
+			}}, nil)
+			r := dashboardGet(h, "/dashboard/api/config", "")
+			var settings struct {
+				AuthRequired bool `json:"authRequired"`
+			}
+			if r.Code != 200 || json.Unmarshal(r.Body.Bytes(), &settings) != nil || settings.AuthRequired != (key != "") {
+				t.Fatalf("invalid public dashboard settings: %d %s", r.Code, r.Body.String())
+			}
+			if r.Header().Get("Cache-Control") != "no-store" || strings.Contains(r.Body.String(), "admin-secret") {
+				t.Fatal("dashboard settings cached or exposed credentials")
+			}
+			for _, path := range []string{"/dashboard/api/stats", "/dashboard/api/stats?endpoint=jev", "/dashboard/api/keys/key-1/usage"} {
+				r = dashboardGet(h, path, key)
+				if r.Code != 200 {
+					t.Fatalf("dashboard %s: %d %s", path, r.Code, r.Body.String())
+				}
+				for _, credential := range []string{"admin-secret", "proxy-key", "private-upstream-1"} {
+					if strings.Contains(r.Body.String(), credential) {
+						t.Fatal("dashboard exposed credentials")
+					}
+				}
+			}
+			if calls != 1 {
+				t.Fatalf("usage queries: %d", calls)
+			}
+			// Making the dashboard public must not open inference endpoints.
+			for _, path := range []string{"/v1/chat/completions", "/v1/systemone"} {
+				w := httptest.NewRecorder()
+				h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, path, strings.NewReader(`{}`)))
+				if w.Code != 401 {
+					t.Fatalf("inference authentication disabled for %s", path)
+				}
+			}
+		})
 	}
 }
 
@@ -229,5 +295,45 @@ func TestDashboardAccountQueriesAreCachedAndUseSelectedKey(t *testing.T) {
 	cfg.AuthMode = config.AuthPassthrough
 	if r := dashboardGet(New(cfg, Deps{}, nil), "/dashboard/api/keys/key-1/usage", "admin-secret"); r.Code != 400 {
 		t.Fatal("passthrough queried configured credentials")
+	}
+}
+
+func TestDashboardCompressedAssets(t *testing.T) {
+	h := New(dashboardConfig(), Deps{}, nil)
+	html := dashboardGet(h, "/dashboard/", "")
+	matches := regexp.MustCompile(`src="(\./assets/[^" ]+\.js)"`).FindStringSubmatch(html.Body.String())
+	if len(matches) != 2 {
+		t.Fatal("build dashboard first")
+	}
+	path := "/dashboard/" + strings.TrimPrefix(matches[1], "./")
+	plain := dashboardGet(h, path, "")
+	if !strings.Contains(plain.Header().Get("Cache-Control"), "immutable") {
+		t.Fatal("hashed asset not cacheable")
+	}
+	for _, header := range []string{"gzip", "br, gzip;q=0.5", "*;q=1"} {
+		req := httptest.NewRequest("GET", path, nil)
+		req.Header.Set("Accept-Encoding", header)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, req)
+		if w.Code != 200 || w.Header().Get("Content-Encoding") != "gzip" || w.Header().Get("Vary") != "Accept-Encoding" {
+			t.Fatalf("gzip unavailable for %q", header)
+		}
+		reader, err := gzip.NewReader(w.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		decoded, err := io.ReadAll(reader)
+		_ = reader.Close()
+		if err != nil || string(decoded) != plain.Body.String() {
+			t.Fatal("compressed asset mismatch")
+		}
+	}
+	for _, header := range []string{"", "gzip;q=0", "*;q=1, gzip;q=0", "br", "gzip;q=invalid", "gzip;q=NaN"} {
+		if acceptsGzip(header) {
+			t.Fatalf("invalid gzip negotiation: %q", header)
+		}
+	}
+	if html.Header().Get("Cache-Control") != "no-store" {
+		t.Fatal("page became cacheable")
 	}
 }

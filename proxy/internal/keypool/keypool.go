@@ -48,6 +48,7 @@ func (p *BreakerPolicy) withDefaults() BreakerPolicy {
 type keyState struct {
 	key        string
 	id         string
+	reason     string    // fixed breaker classification, never upstream error text
 	openUntil  time.Time // breaker open until this instant
 	probing    bool      // one half-open probe is already in flight
 	generation uint64    // invalidates results from requests admitted before a transition
@@ -156,6 +157,7 @@ func withKey[T any](ctx context.Context, p *Pool, hint string, call func(string)
 // RouteStatus describes local eligibility only, not verified upstream credit.
 // ID is a configuration slot; no credential bytes are exposed to the panel.
 type RouteStatus struct {
+	Reason    string     `json:"reason,omitempty"`
 	ID        string     `json:"id"`
 	Available bool       `json:"available"`
 	Probing   bool       `json:"probing"`
@@ -174,7 +176,7 @@ func (p *Pool) Routing() RoutingSnapshot {
 	now := p.policy.Now()
 	out := RoutingSnapshot{Keys: make([]RouteStatus, 0, len(p.keys))}
 	for _, k := range p.keys {
-		state := RouteStatus{ID: k.id, Available: !k.probing && !now.Before(k.openUntil), Probing: k.probing}
+		state := RouteStatus{ID: k.id, Available: !k.probing && !now.Before(k.openUntil), Probing: k.probing, Reason: k.reason}
 		if now.Before(k.openUntil) {
 			retry := k.openUntil
 			state.RetryAt = &retry
@@ -294,6 +296,7 @@ func (p *Pool) close(lease *keyLease) {
 		return
 	}
 	ks.openUntil = time.Time{}
+	ks.reason = ""
 	ks.probing = false
 }
 
@@ -313,6 +316,7 @@ func (p *Pool) open(lease *keyLease, ttl time.Duration, reason string) {
 		return
 	}
 	ks.openUntil = p.policy.Now().Add(ttl)
+	ks.reason = reason
 	ks.probing = false
 	ks.generation++
 	p.mu.Unlock()

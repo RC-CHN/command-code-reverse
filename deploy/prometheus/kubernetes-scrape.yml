@@ -1,0 +1,24 @@
+# Merge this job into an existing Prometheus scrape_configs section.
+# The Prometheus ServiceAccount needs get/list/watch on pods in this namespace.
+# Discover each Pod, not the load-balanced Service, to keep counters per instance.
+- job_name: commandcode-proxy
+  scrape_interval: 15s
+  metrics_path: /metrics
+  kubernetes_sd_configs:
+    - role: pod
+      namespaces:
+        names: [commandcode-proxy]
+  relabel_configs:
+    - source_labels: [__meta_kubernetes_pod_container_name]
+      action: keep
+      regex: commandcode-proxy
+    - source_labels: [__meta_kubernetes_pod_container_port_number]
+      action: keep
+      regex: "3050"
+    - source_labels: [__meta_kubernetes_pod_phase]
+      action: keep
+      regex: Running
+    - source_labels: [__meta_kubernetes_pod_name]
+      target_label: pod
+    - source_labels: [__meta_kubernetes_namespace]
+      target_label: namespace

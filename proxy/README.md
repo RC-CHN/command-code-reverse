@@ -17,7 +17,7 @@ Go 版 Command Code → OpenAI 兼容代理。把 `POST /alpha/generate`（NDJSO
 - `GET /v1/models` — 动态拉取 `/provider/v1/models`（5min 缓存 + 静态兜底）
 - `GET /v1/credits` — 透传 billing/credits + subscriptions（5h/weekly 窗口可见）
 - `GET /healthz` / `GET /readyz` — liveness / readiness（readiness 带 30s 缓存的上游 whoami 探针）
-- `GET /metrics` — Prometheus 文本格式（请求数/token/延迟/成本微美元）
+- `GET /metrics` — Prometheus 文本格式（请求/token/成本、延迟直方图、key/缓存/运行状态；兼容旧指标）
 - 多 key 池：fill-first + 熔断（欠费/凭据失效 1h、限流 1m；5xx/网络故障不熔断、不切换 key）
 - 指纹上报（可选）：seed 确定性派生 / 状态文件重放 / 现场采集 三模式
 - CLI 版本号：npm registry 24h 自动刷新，可 pin
@@ -31,6 +31,8 @@ Go 版 Command Code → OpenAI 兼容代理。把 `POST /alpha/generate`（NDJSO
 
 ```bash
 cp ../.env.example ../.env   # 填入 COMMAND_CODE_API_KEY 和 PROXY_API_KEY
+npm --prefix web ci         # 需要 Node.js 24
+npm --prefix web run build  # 构建要嵌入 Go 的前端资源
 go run ./cmd/commandcode-proxy
 ```
 
@@ -308,7 +310,7 @@ LLM 没有固定请求总时长上限。超时窗口覆盖连接建立及等待�
 | `METRICS_ENABLED` | | `true` | Prometheus `/metrics` 端点开关 |
 | `COST_HEADER_ENABLED` | | `false` | 非流式响应附带 `x-commandcode-cost` 成本头 |
 | `DASHBOARD_ENABLED` | | `false` | 启用 `/dashboard/` 实时管理面板，与 Prometheus 开关独立 |
-| `DASHBOARD_API_KEY` | 面板开启时 | | 独立管理密钥；不使用下游或上游 API key 登录 |
+| `DASHBOARD_API_KEY` | | 空 | 留空时面板免登录；设置后启用独立管理密钥鉴权，不使用下游或上游 API key 登录 |
 | `DASHBOARD_RECENT_REQUESTS` | | `100` | 内存中的最近完成请求数，范围 1–1000，LLM/Jev 共用环形队列 |
 
 聊天请求的错误日志统一为 `chat request failed`，记录 `requestId`、模型、`stream`、
@@ -350,10 +352,16 @@ Go 内置 HTTP/2 的流错误、连接错误和 GOAWAY 分别记录为 `http2_st
 
 ### 实时面板
 
-设置 `DASHBOARD_ENABLED=true` 和独立的 `DASHBOARD_API_KEY`，重启后访问
-`http://localhost:3050/dashboard/`。界面资源随 Go 二进制打包，无需 Node、数据库或外部 CDN。
-密钥仅保存在当前页面内存中，刷新页面需重新登录；数据 API 只接受该管理密钥的 Bearer 认证。
+设置 `DASHBOARD_ENABLED=true`，重启后访问
+`http://localhost:3050/dashboard/`。界面使用 React + TypeScript + Ant Design + Recharts；资源随 Go 二进制打包，运行时无需 Node、数据库或外部 CDN。
+源码构建需要 Node 24：先在 `proxy/web` 运行 `npm ci && npm run build`，再编译 Go，或直接在 `proxy` 运行 `make build`。详见 [前端开发说明](web/README.md)。
+默认 `DASHBOARD_API_KEY` 留空，打开即进入面板；任何能访问面板地址的人都可以查看统计、路由与账号额度。
+如需鉴权，设置独立的 `DASHBOARD_API_KEY`，页面会自动显示登录表单，数据 API 要求该 key 的 Bearer 认证。
+密钥仅保存在当前页面内存中，刷新页面需重新登录。仅含 `authRequired` 的初始化配置不需要鉴权。
+已有部署设置了管理 key 时仍会要求登录；清空环境变量并重启代理可改为免登录。聊天及 Jev API 的鉴权独立生效。
 
+- **可视化与交互**：请求速率面积图、结果环图、模型输入/输出条形图、key 请求分布与容量进度；请求可搜索、按结果/key 筛选，点击时间查看尝试顺序与完整用量。模型表可排序，移动端提供导航与横向滚动表格。当前队列 P50/P95 只代表保留样本，不是完整启动历史。
+- **运行状态**：显示 Go 堆对象/runtime 映射、goroutine、GC、运行时长；会话缓存模式、TTL、容量、本地驻留数和 Redis 降级/恢复状态均为本地只读观测。
 - **本实例统计**：启动以来的请求、成功/失败/取消数、在途请求、Token、上游已报告费用、平均耗时和模型分布。LLM 与 Jev 分开查看；浏览器每 5 秒更新，可暂停，隐藏页面不轮询。
 - **Key 与路由**：`key-1`、`key-2` 对应启动配置中的顺序，不暴露凭据或前缀。本地可选表示当前没有熔断或半开探测占用，不保证上游余额充足。预计路由按现有 fill-first 策略只读计算，不预占 key；LLM 与 Jev 的熔断互不影响。
 - **实际调用归属**：在 key 池拿到真实候选时记录尝试，返回的用量归入最后实际使用的 key。每个 key 的“尝试”包含失败后轮换的尝试，“完成”统计以该 key 为最后候选的请求。只保存模型、时间、状态、耗时、Token、费用与尝试顺序，不保存请求体、回复或 CoT。
@@ -369,6 +377,11 @@ Token/费用沿用成功完成响应的记账范围，失败、中断或取消�
 请通过单 Pod 端口转发或会话亲和访问；界面发现实例变化时提示并重置活动曲线。
 对外使用时让现有入口提供 HTTPS。`/metrics` 仍沿用原有访问方式，不受面板管理密钥保护。
 Prometheus 的模型标签也限制为 256 个普通值，超出后合并为 `[other models]`，累计数继续保留。
+
+### Prometheus
+
+`/metrics` 保留旧指标，新增覆盖所有入口拒绝/流内错误/取消的 `inference_*`、秒单位延迟直方图、key 状态、Redis 降级与 Go 运行指标。关闭 dashboard 时仍独立计数。
+配置样例、口径与 P95/错误率 PromQL 见 [Prometheus 部署说明](../deploy/prometheus/README.md)。
 
 ## 设计文档
 

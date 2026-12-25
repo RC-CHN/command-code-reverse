@@ -36,7 +36,10 @@ and observability.
 
 ```bash
 cp .env.example .env   # set COMMAND_CODE_API_KEY and PROXY_API_KEY
-cd proxy && go run ./cmd/commandcode-proxy
+cd proxy
+npm --prefix web ci         # Node.js 24
+npm --prefix web run build  # embed the dashboard assets
+go run ./cmd/commandcode-proxy
 ```
 
 ```bash
@@ -56,7 +59,8 @@ independent key breakers. Choice questions allow 20 options by default;
 
 An optional Chinese-language live dashboard at `/dashboard/` shows per-key
 routing, request/token/cost statistics and on-demand account credits. Enable
-`DASHBOARD_ENABLED=true` and set a separate `DASHBOARD_API_KEY`. All statistics
+`DASHBOARD_ENABLED=true` for access without login by default; set a separate
+`DASHBOARD_API_KEY` to require authentication. All statistics
 stay in bounded memory and reset on restart; prompts and responses are never
 stored in the dashboard. See [dashboard configuration](./proxy/README.md#实时面板).
 

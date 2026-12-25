@@ -14,6 +14,10 @@ import (
 
 const maxModels = 256
 
+// DurationBoundsSeconds are fixed cumulative histogram bounds. All completed
+// inference requests count, including rejection, cancellation and stream errors.
+var DurationBoundsSeconds = [...]float64{0.1, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1800}
+
 type Tokens struct {
 	Input      int64 `json:"input"`
 	Output     int64 `json:"output"`
@@ -23,17 +27,18 @@ type Tokens struct {
 }
 
 type Aggregate struct {
-	Requests     int64   `json:"requests"`
-	Succeeded    int64   `json:"succeeded"`
-	Failed       int64   `json:"failed"`
-	Canceled     int64   `json:"canceled"`
-	Attempts     int64   `json:"attempts"`
-	InFlight     int64   `json:"inFlight"`
-	Tokens       Tokens  `json:"tokens"`
-	UsageReports int64   `json:"usageReports"`
-	CostUSD      float64 `json:"costUSD"`
-	CostReports  int64   `json:"costReports"`
-	LatencyMS    int64   `json:"latencyMs"`
+	DurationBuckets [len(DurationBoundsSeconds)]int64 `json:"-"`
+	Requests        int64                             `json:"requests"`
+	Succeeded       int64                             `json:"succeeded"`
+	Failed          int64                             `json:"failed"`
+	Canceled        int64                             `json:"canceled"`
+	Attempts        int64                             `json:"attempts"`
+	InFlight        int64                             `json:"inFlight"`
+	Tokens          Tokens                            `json:"tokens"`
+	UsageReports    int64                             `json:"usageReports"`
+	CostUSD         float64                           `json:"costUSD"`
+	CostReports     int64                             `json:"costReports"`
+	LatencyMS       int64                             `json:"latencyMs"`
 }
 
 type Attempt struct {
@@ -243,6 +248,11 @@ func (a *Aggregate) add(r Record) {
 		a.Failed++
 	}
 	a.LatencyMS += r.LatencyMS
+	for i, bound := range DurationBoundsSeconds {
+		if float64(r.LatencyMS)/1000 <= bound {
+			a.DurationBuckets[i]++
+		}
+	}
 	if r.Usage != nil {
 		a.UsageReports++
 		a.Tokens.Input += r.Usage.Input
@@ -261,6 +271,15 @@ func (a *Aggregate) add(r Record) {
 }
 
 func (s *Store) Snapshot(endpoint string) Snapshot {
+	return s.snapshot(endpoint, true)
+}
+
+// MetricsSnapshot omits request records and model detail to keep scrapes cheap.
+func (s *Store) MetricsSnapshot(endpoint string) Snapshot {
+	return s.snapshot(endpoint, false)
+}
+
+func (s *Store) snapshot(endpoint string, detail bool) Snapshot {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	b := s.buckets[endpoint]
@@ -268,10 +287,13 @@ func (s *Store) Snapshot(endpoint string) Snapshot {
 	for id, a := range b.keys {
 		out.Keys = append(out.Keys, KeyStats{ID: id, Aggregate: *a})
 	}
+	sort.Slice(out.Keys, func(i, j int) bool { return out.Keys[i].ID < out.Keys[j].ID })
+	if !detail {
+		return out
+	}
 	for model, a := range b.models {
 		out.Models = append(out.Models, ModelStats{Model: model, Aggregate: *a})
 	}
-	sort.Slice(out.Keys, func(i, j int) bool { return out.Keys[i].ID < out.Keys[j].ID })
 	sort.Slice(out.Models, func(i, j int) bool {
 		if out.Models[i].Requests == out.Models[j].Requests {
 			return out.Models[i].Model < out.Models[j].Model

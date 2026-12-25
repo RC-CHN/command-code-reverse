@@ -1,0 +1,12 @@
+web/node_modules
+web/test-results
+web/playwright-report
+web/.vite
+web/.env*
+internal/server/dashboard/dist
+dist
+commandcode-proxy
+.env
+.env.*
+data
+*.log

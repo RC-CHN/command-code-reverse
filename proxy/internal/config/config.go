@@ -207,8 +207,8 @@ func (c *Config) Validate() error {
 	if c.LogFormat != "json" && c.LogFormat != "text" {
 		return fmt.Errorf("config: LOG_FORMAT must be \"json\" or \"text\", got %q", c.LogFormat)
 	}
-	if c.DashboardEnabled && strings.TrimSpace(c.DashboardAPIKey) == "" {
-		return fmt.Errorf("config: DASHBOARD_API_KEY is required when DASHBOARD_ENABLED=true")
+	if c.DashboardEnabled && c.DashboardAPIKey != "" && strings.TrimSpace(c.DashboardAPIKey) == "" {
+		return fmt.Errorf("config: DASHBOARD_API_KEY must not contain only whitespace; leave it empty to disable dashboard authentication")
 	}
 	switch c.SessionCacheBackend {
 	case "", "memory", "off":

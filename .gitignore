@@ -1,3 +1,14 @@
 .rcoder/
 references/
 .env
+
+# React dashboard: dependencies, generated assets and test output
+/proxy/web/node_modules/
+/proxy/web/test-results/
+/proxy/web/playwright-report/
+/proxy/web/.vite/
+/proxy/web/*.tsbuildinfo
+/proxy/web/.env*
+/proxy/internal/server/dashboard/dist/
+/proxy/dist/
+/proxy/commandcode-proxy

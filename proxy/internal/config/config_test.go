@@ -33,7 +33,7 @@ func TestDashboardConfiguration(t *testing.T) {
 		invalid                bool
 	}{
 		{"false", "", "", false}, {"true", "admin", "100", false},
-		{"true", "", "", true}, {"true", "  ", "", true}, {"ture", "admin", "", true},
+		{"true", "", "", false}, {"true", "  ", "", true}, {"ture", "admin", "", true},
 		{"true", "admin", "0", true}, {"true", "admin", "1001", true}, {"true", "admin", "many", true},
 	} {
 		t.Run(tc.enabled+"/"+tc.key+"/"+tc.capacity, func(t *testing.T) {

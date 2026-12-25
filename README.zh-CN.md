@@ -33,7 +33,10 @@ NDJSON 方言、要带一整套伪装请求头、计费/套餐失败以流内标
 
 ```bash
 cp .env.example .env   # 填 COMMAND_CODE_API_KEY 和 PROXY_API_KEY
-cd proxy && go run ./cmd/commandcode-proxy
+cd proxy
+npm --prefix web ci         # Node.js 24
+npm --prefix web run build  # embed the dashboard assets
+go run ./cmd/commandcode-proxy
 ```
 
 ```bash

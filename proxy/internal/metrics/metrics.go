@@ -1,11 +1,10 @@
-// Package metrics provides a minimal zero-dependency Prometheus exporter:
-// labelled counters plus sum/count pairs rendered in the text exposition
-// format. Suffices for request/token/cost accounting without pulling in
-// a client library.
+// Package metrics renders bounded counters, histograms and operational gauges
+// in Prometheus text format without a runtime Prometheus client dependency.
 package metrics
 
 import (
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 	"sync"
@@ -37,6 +36,9 @@ type summaryVal struct {
 type Registry struct {
 	modelMu      sync.Mutex
 	models       map[string]struct{}
+	results      map[string]struct{}
+	classes      map[string]struct{}
+	kinds        map[string]struct{}
 	Requests     *Counter // labels: model,stream,result
 	Tokens       *Counter // label: kind (input|output|cached|cache_write)
 	LatencyMs    *Summary // labels: model,stream
@@ -47,7 +49,8 @@ type Registry struct {
 // New builds the registry with all families.
 func New() *Registry {
 	return &Registry{
-		models:       make(map[string]struct{}),
+		models:  make(map[string]struct{}),
+		results: make(map[string]struct{}), classes: make(map[string]struct{}), kinds: make(map[string]struct{}),
 		Requests:     newCounter("commandcode_proxy_requests_total", "Inference requests by model/stream/result."),
 		Tokens:       newCounter("commandcode_proxy_tokens_total", "Tokens served, by kind (input/output/cached/cache_write)."),
 		LatencyMs:    newSummary("commandcode_proxy_latency_ms", "End-to-end request latency (milliseconds)."),
@@ -61,12 +64,15 @@ func New() *Registry {
 // IncRequest records one finished request.
 func (r *Registry) IncRequest(model string, streamed bool, result string) {
 	model = r.limitModel(model)
-	r.Requests.Inc(Labels("model", model, "stream", boolLabel(streamed), "result", result))
+	r.Requests.Inc(Labels("model", model, "stream", boolLabel(streamed), "result", r.limitLabel(r.results, 32, result)))
+	if strings.HasPrefix(result, "upstream_") || result == "timeout" || result == "truncated_response" || result == "empty_response" || result == "terminal_marker" {
+		r.IncUpstreamError(result)
+	}
 }
 
 // AddTokens accumulates served tokens of one kind (input|output|cached|cache_write).
 func (r *Registry) AddTokens(kind string, n int) {
-	r.Tokens.AddN(Labels("kind", kind), int64(n))
+	r.Tokens.AddN(Labels("kind", r.limitLabel(r.kinds, 8, kind)), int64(n))
 }
 
 // ObserveLatency records end-to-end latency.
@@ -77,7 +83,7 @@ func (r *Registry) ObserveLatency(model string, streamed bool, ms int64) {
 
 // ObserveCost accumulates upstream cost (converted to micro-dollars).
 func (r *Registry) ObserveCost(model string, usd float64) {
-	if usd <= 0 {
+	if usd <= 0 || math.IsNaN(usd) || math.IsInf(usd, 0) || usd >= float64(math.MaxInt64)/1_000_000 {
 		return
 	}
 	model = r.limitModel(model)
@@ -104,7 +110,7 @@ func (r *Registry) limitModel(model string) string {
 
 // IncUpstreamError records one upstream failure of the given class.
 func (r *Registry) IncUpstreamError(class string) {
-	r.UpstreamErr.Inc(Labels("class", class))
+	r.UpstreamErr.Inc(Labels("class", r.limitLabel(r.classes, 32, class)))
 }
 
 func boolLabel(b bool) string {
@@ -136,7 +142,7 @@ func (c *Counter) Inc(labels string) {
 
 // AddN adds n to the counter for the given label set.
 func (c *Counter) AddN(labels string, n int64) {
-	if n == 0 {
+	if n <= 0 {
 		return
 	}
 	c.mu.Lock()
@@ -162,6 +168,8 @@ func (s *Summary) Observe(labels string, ms int64) {
 	v.sum.Add(ms)
 }
 
+var labelEscaper = strings.NewReplacer(`\`, `\\`, "\n", `\n`, `"`, `\"`)
+
 // Labels formats a label set from key/value pairs: {k="v",...}.
 func Labels(kv ...string) string {
 	if len(kv) == 0 {
@@ -173,7 +181,7 @@ func Labels(kv ...string) string {
 		if i > 0 {
 			b.WriteByte(',')
 		}
-		fmt.Fprintf(&b, "%s=%q", kv[i], kv[i+1])
+		fmt.Fprintf(&b, `%s="%s"`, kv[i], labelEscaper.Replace(strings.ToValidUTF8(kv[i+1], "�")))
 	}
 	b.WriteByte('}')
 	return b.String()
@@ -218,4 +226,22 @@ func renderSummary(b *strings.Builder, s *Summary) {
 		fmt.Fprintf(b, "%s_sum%s %d\n", s.name, k, v.sum.Load())
 	}
 	s.mu.Unlock()
+}
+
+// Secondary dimensions are bounded too, even if future callers accidentally
+// supply arbitrary upstream codes instead of a fixed classification.
+func (r *Registry) limitLabel(values map[string]struct{}, capacity int, value string) string {
+	if len(value) > 160 {
+		return "other"
+	}
+	r.modelMu.Lock()
+	defer r.modelMu.Unlock()
+	if _, ok := values[value]; ok {
+		return value
+	}
+	if len(values) >= capacity {
+		return "other"
+	}
+	values[strings.Clone(value)] = struct{}{}
+	return value
 }

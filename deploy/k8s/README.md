@@ -12,6 +12,8 @@
 
 现有集群升级时合并 ConfigMap 和 Deployment 的会话配置，保留原 Secret、Service、面板、资源及镜像拉取配置；不要直接用本示例覆盖现有部署。环境变量变动后需要 rollout restart。
 
+面板按需设置 `DASHBOARD_ENABLED=true`。`DASHBOARD_API_KEY` 留空时免登录；需要独立鉴权时通过 Secret 配置该变量。已有 Deployment 显式引用了管理密钥时，需要删除对应 env/Secret 引用或将该变量设为空，并滚动重启，才能改为免登录。免登录时所有能访问面板的人均可查看统计、路由和账号额度；推理 API 仍使用自身的认证配置。
+
 ## Harbor 代理镜像
 
 若集群通过 Harbor 拉取 GHCR，将代理镜像改为：
@@ -35,3 +37,5 @@ Redis 对应 Docker Hub 代理项目，例如 `harbor.example.com/dockerhub/libr
 Redis 用 HASH + ZSET 管理本命名空间的映射及空闲到期时间，通过 Lua 原子查询、续期、处理冲突和按最早到期淘汰。`SESSION_CACHE_MAX_ENTRIES` 是应用容量上限；Redis 另外配置 64 MiB maxmemory、128 MiB 容器上限和 `noeviction`，避免 Redis 单独淘汰整张索引。内存不足的写入错误会触发本地降级。扩大映射容量时也要调整 Redis 和代理内存预算。[Redis 内存与淘汰说明](https://redis.io/docs/latest/develop/reference/eviction/)。
 
 内置 Redis 使用 AOF `everysec` 和 PVC 保留缓存；它是单实例，不是高可用 Redis，故障或容量淘汰仍可能丢失映射。代理、Redis 同时失去状态或更换 seed 后，无显式 ID 的对话可能重新分配身份。24 小时是空闲过期上限，不是必定保留一天。成功收到客户端会话头时始终优先采用，不依赖这些映射。缓存只保存带密钥摘要、随机 root、到期时间，不保存请求/响应、思考正文或明文 API key。
+
+Prometheus 按 Pod 抓取配置及查询示例见 [监控部署说明](../prometheus/README.md)。指标独立于 dashboard 开关，不跨 Pod 混用计数；前端资源已由镜像构建阶段嵌入 Go，无需部署 Node。

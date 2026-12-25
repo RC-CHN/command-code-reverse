@@ -4,6 +4,7 @@ package server
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/commandcode"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/config"
@@ -13,9 +14,10 @@ import (
 
 // Server holds the dependencies shared by all handlers.
 type Server struct {
-	cfg    *config.Config
-	deps   Deps
-	models *modelCatalog
+	cfg       *config.Config
+	deps      Deps
+	models    *modelCatalog
+	startedAt time.Time
 
 	// renderMetrics produces the /metrics payload; nil when disabled.
 	renderMetrics func() string
@@ -38,7 +40,7 @@ func New(cfg *config.Config, deps Deps, renderMetrics func() string) http.Handle
 		}
 		deps.Conversations = session.NewResolver(deps.Sessions, cache)
 	}
-	s := &Server{cfg: cfg, deps: deps, renderMetrics: renderMetrics}
+	s := &Server{cfg: cfg, deps: deps, renderMetrics: renderMetrics, startedAt: time.Now()}
 	s.models = newModelCatalog(deps.FetchModels)
 
 	mux := http.NewServeMux()
@@ -55,8 +57,14 @@ func New(cfg *config.Config, deps Deps, renderMetrics func() string) http.Handle
 	api.HandleFunc("GET /v1/models/{id...}", s.handleModelGet) // IDs contain "/"
 	api.HandleFunc("GET /v1/credits", s.handleCredits)
 	mux.Handle("/v1/", s.observeInference(s.authMiddleware(api)))
+	if cfg.DashboardEnabled || renderMetrics != nil {
+		capacity := cfg.DashboardRecent
+		if !cfg.DashboardEnabled {
+			capacity = 1
+		}
+		s.dashboard = stats.New(capacity, len(cfg.APIKeys), commandcode.NewTraceID())
+	}
 	if cfg.DashboardEnabled {
-		s.dashboard = stats.New(cfg.DashboardRecent, len(cfg.APIKeys), commandcode.NewTraceID())
 		s.accountUsage = make([]cachedFetch[*commandcode.AccountUsage], len(cfg.APIKeys))
 		s.usageSlots = make(chan struct{}, 2)
 		s.mountDashboard(mux)

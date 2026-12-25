@@ -11,12 +11,14 @@ import (
 // SharedCache uses Redis when reachable and a bounded local LRU during an
 // outage. Dirty markers share the LRU's capacity; there is no unbounded queue.
 type SharedCache struct {
-	remote  *RedisCache
-	local   *MemoryCache
-	timeout time.Duration
-	healthy atomic.Bool
-	cancel  context.CancelFunc
-	wg      sync.WaitGroup
+	remote      *RedisCache
+	local       *MemoryCache
+	timeout     time.Duration
+	healthy     atomic.Bool
+	lastSuccess atomic.Int64
+	failures    atomic.Uint64
+	cancel      context.CancelFunc
+	wg          sync.WaitGroup
 }
 
 func NewSharedCache(ctx context.Context, remote *RedisCache, capacity int, ttl, timeout, retry time.Duration) *SharedCache {
@@ -53,7 +55,11 @@ func (c *SharedCache) Close() error {
 }
 
 func (c *SharedCache) failed(ctx context.Context) {
-	if ctx.Err() == nil && c.healthy.Swap(false) {
+	if ctx.Err() != nil {
+		return
+	}
+	c.failures.Add(1)
+	if c.healthy.Swap(false) {
 		c.local.markDirty()
 		slog.Warn("Redis session cache unavailable; using local LRU")
 	}
@@ -75,6 +81,7 @@ func (c *SharedCache) Lookup(ctx context.Context, aliases []string) (Match, erro
 		match, err := c.remote.Lookup(callCtx, aliases)
 		cancel()
 		if err == nil {
+			c.lastSuccess.Store(time.Now().Unix())
 			return c.local.mirror(match), nil
 		}
 		c.failed(ctx)
@@ -103,6 +110,7 @@ func (c *SharedCache) flush(ctx context.Context, snapshots []cacheSnapshot) bool
 		c.failed(ctx)
 		return false
 	}
+	c.lastSuccess.Store(time.Now().Unix())
 	return true
 }
 
@@ -125,6 +133,7 @@ func (c *SharedCache) recover(ctx context.Context) {
 		}
 		c.local.acknowledge(snapshots)
 	}
+	c.lastSuccess.Store(time.Now().Unix())
 	if !c.healthy.Swap(true) {
 		slog.Info("Redis session cache reconnected; shared lookup restored")
 	}

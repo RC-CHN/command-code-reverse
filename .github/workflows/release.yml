@@ -20,6 +20,23 @@ jobs:
         with:
           go-version: "1.24"
           cache-dependency-path: proxy/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: proxy/web/package-lock.json
+      - name: Build dashboard
+        working-directory: proxy/web
+        run: npm ci && npm run build
+      - name: Dashboard checks
+        working-directory: proxy/web
+        run: npm run lint && npm run format:check && npm test
+      - name: Install dashboard test browser
+        working-directory: proxy/web
+        run: npx playwright install --with-deps chromium
+      - name: Dashboard browser tests
+        working-directory: proxy/web
+        run: npm run test:e2e
       - run: go vet ./... && go test -race -count=1 ./...
 
   binaries:
@@ -32,6 +49,15 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.24"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: proxy/web/package-lock.json
+      - name: Build dashboard
+        working-directory: proxy/web
+        run: npm ci && npm run build
 
       - name: Cross-compile release binaries
         working-directory: proxy

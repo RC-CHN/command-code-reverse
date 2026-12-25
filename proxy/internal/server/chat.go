@@ -577,6 +577,9 @@ func (s *Server) recordSuccess(r *http.Request, req *convert.ChatRequest, stream
 	s.deps.Metrics.AddTokens("output", usageOut(st.usage))
 	s.deps.Metrics.AddTokens("cached", usageCached(st.usage))
 	s.deps.Metrics.AddTokens("cache_write", usageCacheWrite(st.usage))
+	if st.usage != nil {
+		s.deps.Metrics.AddTokens("reasoning", st.usage.ReasoningTokens)
+	}
 	s.deps.Metrics.ObserveLatency(req.Model, streamed, time.Since(start).Milliseconds())
 	s.deps.Metrics.ObserveCost(req.Model, st.costUSD)
 }

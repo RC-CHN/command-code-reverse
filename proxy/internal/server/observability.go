@@ -9,7 +9,9 @@ import (
 
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/commandcode"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/keypool"
+	"github.com/RC-CHN/command-code-reverse/proxy/internal/metrics"
 	"github.com/RC-CHN/command-code-reverse/proxy/internal/session"
+	"github.com/RC-CHN/command-code-reverse/proxy/internal/stats"
 )
 
 // Deps bundles the injectable dependencies of the HTTP surface.
@@ -97,7 +99,12 @@ func (s *Server) handleMetrics(w http.ResponseWriter, _ *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
-	_, _ = w.Write([]byte(s.renderMetrics()))
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	snapshots := []stats.Snapshot{s.dashboard.MetricsSnapshot("llm"), s.dashboard.MetricsSnapshot("jev")}
+	operational := metrics.RenderOperational(metrics.ReadRuntime(s.startedAt), s.deps.Conversations.Status(), snapshots,
+		map[string]keypool.RoutingSnapshot{"llm": s.routing("llm"), "jev": s.routing("jev")})
+	_, _ = w.Write([]byte(s.renderMetrics() + operational))
 }
 
 // ── /readyz with cached upstream probe ──────────────────────────────
