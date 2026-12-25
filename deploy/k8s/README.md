@@ -19,7 +19,7 @@
 若集群通过 Harbor 拉取 GHCR，将代理镜像改为：
 
 ```yaml
-image: harbor.example.com/ghcr/rc-chn/command-code-reverse/commandcode-proxy:0.3.8
+image: harbor.example.com/ghcr/rc-chn/command-code-reverse/commandcode-proxy:0.3.9
 ```
 
 Redis 对应 Docker Hub 代理项目，例如 `harbor.example.com/dockerhub/library/redis:7.4-alpine`。正式部署建议同时固定已验证的镜像 digest。Harbor 项目需要认证时使用集群已有的 imagePullSecrets；这里不保存任何仓库凭据。

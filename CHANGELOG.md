@@ -6,6 +6,8 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [v0.3.9] - 2026-12-25
+
 ### Added
 
 - React + TypeScript dashboard with Ant Design and Recharts: activity/outcome/model/key charts, request filtering and detail drawer, runtime/cache health and responsive navigation. Adds a Vite scaffold, lockfile, type/lint/unit/browser checks, and frontend builds for Docker, CI and release binaries; generated assets and test output stay ignored.
